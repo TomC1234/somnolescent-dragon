@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Games — The Somnolescent Dragon</title>
-  <meta name="description" content="Free browser games from the Somnolescent Dragon's hoard. No downloads, no sign-ups. Just click and play." />
+  <title>The Somnolescent Dragon — Free Ultrawide AI Wallpapers</title>
+  <meta name="description" content="Free ultrawide 21:9 AI wallpapers, curated with care. Fantasy, space, castles, waterfalls, Halloween, and more. Always growing." />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -12,187 +12,1600 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
   <style>
+    /* ============================================================
+       EASY TO CHANGE: colors, fonts, spacing
+       Hard anchor: class names and HTML structure
+    ============================================================ */
     :root {
-      --page-bg:      #1C1714;
-      --surface-1:    #231E1A;
-      --surface-2:    #2C2318;
-      --border:       #3A2E22;
-      --border-hover: #C9893A;
-      --text-primary: #FFFFFF;
-      --text-muted:   #C9893A;
-      --text-dim:     #A89070;
-      --accent:       #C9893A;
-      --accent-soft:  #9E6B72;
-      --font-display: 'Playfair Display', Georgia, serif;
-      --font-body:    'Lato', system-ui, sans-serif;
-      --radius-sm:    6px;
-      --radius-md:    10px;
+      --page-bg:       #1C1714;
+      --surface-1:     #231E1A;
+      --surface-2:     #2C2318;
+      --border:        #3A2E22;
+      --border-hover:  #C9893A;
+      --text-primary:  #FFFFFF;
+      --text-muted:    #C9893A;
+      --text-dim:      #A89070;
+      --accent:        #C9893A;
+      --accent-soft:   #9E6B72;
+      --font-display:  'Playfair Display', Georgia, serif;
+      --font-body:     'Lato', system-ui, sans-serif;
+      --radius-sm:     6px;
+      --radius-md:     10px;
+      --radius-lg:     14px;
     }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     html { scroll-behavior: smooth; }
-    body { background: var(--page-bg); color: var(--text-primary); font-family: var(--font-body); font-weight: 400; line-height: 1.7; min-height: 100vh; }
-    a { color: inherit; text-decoration: none; }
-    .site-nav { position: sticky; top: 0; z-index: 100; background: rgba(28,23,20,0.92); backdrop-filter: blur(8px); border-bottom: 0.5px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 52px; }
-    .nav-brand { font-family: var(--font-display); font-style: italic; font-size: 1rem; color: var(--text-primary); white-space: nowrap; }
-    .nav-brand span { color: var(--accent); }
-    .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; }
-    .nav-links a { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); padding: 0.35rem 0.65rem; border-radius: var(--radius-sm); transition: color 0.2s, background 0.2s; white-space: nowrap; }
-    .nav-links a:hover { color: var(--text-primary); background: var(--surface-2); }
-    .breadcrumb { padding: 0.85rem 2rem; border-bottom: 0.5px solid var(--border); display: flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; color: var(--text-dim); }
-    .breadcrumb a { color: var(--text-dim); transition: color 0.2s; }
-    .breadcrumb a:hover { color: var(--accent); }
-    .breadcrumb-sep { opacity: 0.5; }
-    .breadcrumb-current { color: var(--text-muted); font-style: italic; }
-    .cat-hero { padding: 3rem 2rem 2.5rem; border-bottom: 0.5px solid var(--border); max-width: 1200px; margin: 0 auto; }
-    .cat-eyebrow { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 0.75rem; }
-    .cat-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 700; color: var(--text-primary); margin-bottom: 0.75rem; line-height: 1.2; }
-    .cat-description { font-size: 0.9rem; color: var(--text-muted); max-width: 560px; line-height: 1.8; margin-bottom: 1.25rem; }
-    .cat-stats { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-    .cat-stat { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); }
-    .cat-stat strong { display: block; font-size: 1.1rem; font-family: var(--font-display); color: var(--text-primary); font-weight: 400; letter-spacing: 0; text-transform: none; }
-    .collections-section { padding: 2.5rem 2rem 1rem; max-width: 1200px; margin: 0 auto; }
-    .section-eyebrow { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 1.25rem; }
-    .collections-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; justify-content: center; }
-    .collection-card { background: var(--surface-1); border: 0.5px solid var(--border); border-radius: var(--radius-md); overflow: hidden; cursor: pointer; transition: border-color 0.25s, transform 0.2s; display: flex; flex-direction: column; position: relative; }
-    .collection-card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
-    .collection-thumb { width: 100%; height: 130px; overflow: hidden; border-bottom: 0.5px solid var(--border); flex-shrink: 0; }
-    .collection-body { padding: 1rem 1rem 0.875rem; display: flex; flex-direction: column; flex: 1; text-align: center; }
-    .collection-name { font-family: var(--font-display); font-size: 1rem; color: var(--text-muted); font-style: italic; margin-bottom: 0.35rem; line-height: 1.3; }
-    .collection-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.6rem; flex: 1; }
-    .collection-meta { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-top: auto; padding-top: 0.5rem; border-top: 0.5px solid var(--border); }
-    .collection-card { background: var(--surface-1); border: 0.5px solid var(--border); border-radius: var(--radius-md); overflow: hidden; cursor: pointer; transition: border-color 0.25s, transform 0.2s; display: block; position: relative; }
-    .collection-card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
-    .collection-thumb { width: 100%; height: 130px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; font-size: 2rem; border-bottom: 0.5px solid var(--border); overflow: hidden; }
-    .collection-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; transition: opacity 0.25s; }
-    .collection-card:hover .collection-thumb img { opacity: 1; }
-    .collection-thumb-placeholder { opacity: 0.3; }
-    .collection-body { padding: 1rem 1rem 0.875rem; }
-    .collection-name { font-family: var(--font-display); font-size: 1rem; color: var(--text-muted); font-style: italic; margin-bottom: 0.35rem; line-height: 1.3; }
-    .collection-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.6rem; }
-    .collection-meta { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); }
-    .collection-card:hover .collection-meta { color: var(--text-muted); }
-    .more-section { padding: 2.5rem 2rem 3rem; max-width: 1200px; margin: 2rem auto 0; border-top: 0.5px solid var(--border); }
-    .more-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 0.5rem; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
-    .more-card { flex: 0 0 160px; background: var(--surface-1); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 1rem 0.875rem; cursor: pointer; transition: border-color 0.25s, background 0.25s; display: block; }
-    .more-card:hover { border-color: var(--border-hover); background: var(--surface-2); }
-    .more-card-icon { font-size: 1.2rem; display: block; margin-bottom: 0.4rem; }
-    .more-card-name { font-family: var(--font-display); font-size: 0.8rem; color: var(--text-primary); line-height: 1.3; margin-bottom: 0.2rem; }
-    .more-card-count { font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; }
-    .more-card:hover .more-card-count { color: var(--text-muted); }
-    .more-card-thumb {
-      width: 100%;
-      aspect-ratio: 8 / 3;
-      overflow: hidden;
-      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-      border-bottom: 0.5px solid var(--border);
-      background: var(--surface-2);
-      margin: -1rem -0.875rem 0.75rem;
-      width: calc(100% + 1.75rem);
+
+    body {
+      background: var(--page-bg);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.7;
+      min-height: 100vh;
     }
-    .more-card-thumb img {
+
+    a { color: inherit; text-decoration: none; }
+
+    main { width: 100%; }
+
+    /* ============================================================
+       TOP NAV — sticky, always visible
+    ============================================================ */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(28, 23, 20, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 0.5px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+    }
+
+    .nav-brand {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .nav-brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.828rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-sm);
+      transition: color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      background: var(--surface-2);
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      position: relative;
+      text-align: center;
+      overflow: hidden;
+      border-bottom: 0.5px solid var(--border);
+      aspect-ratio: 3128 / 1100;
+      min-height: 340px;
+      max-height: 65vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    /* ============================================================
+       CYCLING BANNER
+       EASY TO CHANGE: --banner-duration for timing
+       Image URLs live in the JavaScript below — search for BANNER IMAGES
+    ============================================================ */
+    :root {
+      --banner-duration: 10s;
+      --banner-fade: 1.5s;
+    }
+
+    .banner-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center 10%;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity var(--banner-fade) ease-in-out;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .banner-layer.active { opacity: 1; }
+
+    /* Dark overlay so text always stays readable over any image */
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(28, 23, 20, 0.55) 0%,
+        rgba(28, 23, 20, 0.35) 40%,
+        rgba(28, 23, 20, 0.75) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Fallback gradient shown before images load */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, #2E2018 0%, #1C1714 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+
+
+    .firefly-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 4;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .hero-glyph {
+      font-size: 3.68rem;
+      display: block;
+      margin-bottom: 1.25rem;
+      animation: breathe 5s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 20px #C9893A33); }
+      50%       { transform: translateY(-6px); filter: drop-shadow(0 0 32px #C9893A55); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.8), 0 1px 4px rgba(0,0,0,0.9);
+    }
+
+    .hero-tagline {
+      font-size: 1.3225rem;
+      font-weight: 300;
+      color: var(--text-primary);
+      letter-spacing: 0.04em;
+      line-height: 1.8;
+      margin-bottom: 1.75rem;
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.9);
+    }
+
+    .hero-divider {
+      width: 48px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.4;
+      margin: 0 auto 1rem;
+    }
+
+    .hero-privacy {
+      font-size: 0.828rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      margin-top: 1rem;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+    }
+
+    .hero-sub {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.265rem;
+      color: var(--accent-soft);
+      text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+    }
+
+    /* ============================================================
+       FRESH LIGHTBOX
+    ============================================================ */
+    #fresh-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(14,11,9,0.96);
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    #fresh-lightbox.open { display: flex; }
+
+    #fresh-lightbox .lightbox-inner {
+      max-width: 1200px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    #fresh-lightbox .lightbox-img-wrap {
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface-1);
+      border: 0.5px solid var(--border);
+    }
+
+    #fresh-lightbox .lightbox-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 70vh;
+      object-fit: contain;
+    }
+
+    #fresh-lightbox .lightbox-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    #fresh-lightbox .lightbox-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    #fresh-lightbox .lightbox-meta {
+      font-size: 0.828rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    #fresh-lightbox .lightbox-close {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.5rem;
+      font-size: 1.725rem;
+      color: var(--text-dim);
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+      z-index: 1001;
+    }
+
+    #fresh-lightbox .lightbox-close:hover { color: var(--text-primary); }
+
+    #fresh-lightbox .lightbox-prev,
+    #fresh-lightbox .lightbox-next {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.725rem;
+      color: var(--text-dim);
+      cursor: pointer;
+      background: var(--surface-1);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.75rem;
+      line-height: 1;
+      z-index: 1001;
+    }
+
+    #fresh-lightbox .lightbox-prev { left: 1rem; }
+    #fresh-lightbox .lightbox-next { right: 1rem; }
+
+    #fresh-lightbox .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent);
+      color: #1C1714;
+      font-size: 0.897rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.55rem 1.25rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      border: none;
+    }
+    .fresh-section {
+      padding: 2.5rem 2rem 0;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      font-size: 0.782rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .fresh-eyebrow-sub {
+      font-size: 0.828rem;
+      font-style: italic;
+      color: var(--text-dim);
+      margin-bottom: 1rem;
+      font-family: var(--font-display);
+    }
+
+    .fresh-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .fresh-card {
+      background: var(--surface-1);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      transition: border-color 0.25s, transform 0.2s;
+      cursor: pointer;
+      display: block;
+    }
+
+    .fresh-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .fresh-thumb {
+      width: 100%;
+      aspect-ratio: 21 / 9;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .fresh-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       opacity: 0.85;
-      transition: opacity 0.25s;
+      transition: opacity 0.25s, transform 0.4s;
     }
-    .more-card:hover .more-card-thumb img { opacity: 1; }
-    .site-footer { border-top: 0.5px solid var(--border); padding: 1.5rem 2rem; max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-    .footer-brand { font-family: var(--font-display); font-style: italic; font-size: 0.82rem; color: var(--text-dim); }
-    .footer-links { display: flex; gap: 1.25rem; list-style: none; }
-    .footer-links a { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); transition: color 0.2s; }
+
+    .fresh-card:hover .fresh-thumb img {
+      opacity: 1;
+      transform: scale(1.03);
+    }
+
+    .fresh-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28,23,20,0.85) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.25s;
+      display: flex;
+      align-items: flex-end;
+      padding: 0.5rem;
+    }
+
+    .fresh-card:hover .fresh-overlay { opacity: 1; }
+
+    .fresh-dl-btn {
+      font-size: 0.7475rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #1C1714;
+      background: var(--accent);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+    }
+
+    .fresh-card-footer {
+      padding: 0.5rem 0.6rem;
+      text-align: center;
+    }
+
+    .fresh-card-label {
+      font-size: 0.782rem;
+      color: var(--text-muted);
+      font-style: italic;
+      font-family: var(--font-display);
+    }
+
+    .new-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: var(--accent);
+      color: #1C1714;
+      font-size: 0.667rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 6px;
+      border-radius: 3px;
+      z-index: 1;
+    }
+
+    /* ============================================================
+       CATEGORY GRID
+    ============================================================ */
+    .gallery-section {
+      padding: 2.5rem 2rem 3rem;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .cat-card {
+      background: var(--surface-1);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      cursor: pointer;
+      transition: border-color 0.25s, background 0.25s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .cat-card:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-2);
+      transform: translateY(-2px);
+    }
+
+    .cat-card-new {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--accent);
+      color: #1C1714;
+      font-size: 0.667rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    .cat-icon {
+      display: none;
+    }
+
+    .cat-name {
+      font-family: var(--font-display);
+      font-size: 1.0925rem;
+      color: var(--text-primary);
+      line-height: 1.3;
+      margin-top: 0.75rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .cat-desc {
+      font-size: 0.828rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 0.75rem;
+      flex: 1;
+    }
+
+    .cat-size {
+      font-size: 0.7475rem;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: auto;
+      padding-top: 0.5rem;
+      border-top: 0.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .cat-card:hover .cat-size { color: var(--text-muted); }
+
+    /* ============================================================
+       CATEGORY CARD CYCLING THUMBNAILS
+       EASY TO CHANGE: thumb height, transition speed
+    ============================================================ */
+    .cat-thumb {
+      width: 100%;
+      aspect-ratio: 7 / 3;
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      border-bottom: 0.5px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .cat-thumb-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+    }
+
+    .cat-thumb-layer.active { opacity: 1; }
+
+    .cat-thumb-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      opacity: 0.2;
+    }
+
+    /* ============================================================
+       YOUTUBE CROSS-PLUG
+    ============================================================ */
+    .yt-plug {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 2rem 3rem;
+    }
+
+    .yt-plug-inner {
+      background: var(--surface-1);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      transition: border-color 0.25s;
+      cursor: pointer;
+    }
+
+    .yt-plug-inner:hover { border-color: var(--accent-soft); }
+
+    .yt-plug-text p:first-child {
+      font-family: var(--font-display);
+      font-size: 1.035rem;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .yt-plug-text p:last-child {
+      font-size: 0.8625rem;
+      color: var(--text-muted);
+    }
+
+    .yt-plug-cta {
+      font-size: 0.828rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-soft);
+      white-space: nowrap;
+      padding: 0.4rem 0.9rem;
+      border: 0.5px solid var(--accent-soft);
+      border-radius: var(--radius-sm);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .yt-plug-inner:hover .yt-plug-cta {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .site-footer {
+      border-top: 0.5px solid var(--border);
+      padding: 1.5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.943rem;
+      color: var(--text-dim);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.782rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      transition: color 0.2s;
+    }
+
     .footer-links a:hover { color: var(--accent); }
-    .footer-disclosure { font-size: 0.68rem; color: var(--text-dim); width: 100%; padding-top: 0.75rem; border-top: 0.5px solid var(--border); line-height: 1.6; }
+
+    .footer-disclosure {
+      font-size: 0.782rem;
+      color: var(--text-dim);
+      width: 100%;
+      padding-top: 0.75rem;
+      border-top: 0.5px solid var(--border);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
     @media (max-width: 640px) {
       .site-nav { padding: 0 1rem; }
-      .nav-links a { padding: 0.3rem 0.4rem; font-size: 0.65rem; }
-      .breadcrumb { padding: 0.75rem 1.25rem; }
-      .cat-hero, .collections-section, .more-section, .site-footer { padding-left: 1.25rem; padding-right: 1.25rem; }
-      .collections-grid { grid-template-columns: 1fr; }
+      .nav-brand { font-size: 0.9775rem; }
+      .nav-links a { padding: 0.3rem 0.4rem; font-size: 0.7475rem; }
+      .hero { padding: 3.5rem 1.25rem 3rem; }
+      .fresh-section, .gallery-section, .yt-plug, .site-footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .category-grid { grid-template-columns: 1fr 1fr; }
     }
-    @media (prefers-reduced-motion: reduce) { .collection-card:hover { transform: none; } }
-  
-    .game-card { cursor: pointer; }
-    .game-thumb { width: 100%; height: 150px; display: flex; align-items: center; justify-content: center; font-size: 3.2rem; background: radial-gradient(ellipse at 50% 120%, #3a2417 0%, #1C1714 70%); border-bottom: 0.5px solid var(--border); }
-    .game-card:hover .game-thumb { background: radial-gradient(ellipse at 50% 120%, #5a3719 0%, #231E1A 70%); }
-    .game-card.soon { cursor: default; opacity: 0.65; border-style: dashed; }
-    .game-card.soon:hover { border-color: var(--border); transform: none; }
-    .game-tags { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 0.6rem; }
-    .game-tag { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); border: 0.5px solid var(--border); border-radius: 20px; padding: 0.1rem 0.55rem; }
-    .play-btn { display: inline-block; margin: 0.2rem auto 0.8rem; font-family: var(--font-display); font-size: 0.85rem; color: #1C1714; background: var(--accent); border-radius: 30px; padding: 0.4rem 1.2rem; transition: background 0.2s; }
-    .game-card:hover .play-btn { background: #E0A04D; }
-    .play-note { font-size: 0.7rem; color: var(--text-dim); text-align: center; max-width: 560px; margin: 1.75rem 0 0; line-height: 1.7; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-glyph { animation: none; }
+      .cat-card:hover { transform: none; }
+    }
+
+     20% { opacity:0.7; } 80% { opacity:0.5; } 100% { transform: translate(var(--lx,30px), 80px) rotate(var(--lr,120deg)); opacity:0; } }
+
+    /* ============================================================
+       SHIMMER / SHINE EFFECT ON CARD HOVER
+       EASY TO CHANGE: shimmer color opacity and speed below
+    ============================================================ */
+    .cat-card {
+      overflow: hidden;
+    }
+
+    .cat-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0.08) 50%,
+        rgba(255,255,255,0) 100%
+      );
+      transform: skewX(-20deg);
+      transition: none;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cat-card:hover::after {
+      animation: shimmer 0.6s ease forwards;
+    }
+
+    @keyframes shimmer {
+      0%   { left: -75%; opacity: 1; }
+      100% { left: 125%; opacity: 1; }
+    }
+
+    .fresh-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0.08) 50%,
+        rgba(255,255,255,0) 100%
+      );
+      transform: skewX(-20deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .fresh-card:hover::after {
+      animation: shimmer 0.6s ease forwards;
+    }
+
+    .dragon-scene { width: 100%; display: block; margin-top: -2px; line-height: 0; }
+    .tree-sway { animation: treesway var(--d,4s) ease-in-out infinite alternate; }
+    @keyframes treesway { 0% { transform: rotate(var(--r1,-1.5deg)); } 100% { transform: rotate(var(--r2,1.5deg)); } }
+    .fog-roll { animation: fogroll var(--fd,20s) linear infinite; }
+    @keyframes fogroll { 0% { transform: translateX(0); } 100% { transform: translateX(-300px); } }
+    .fog-roll-r { animation: fogrollr var(--fd,25s) linear infinite; }
+    @keyframes fogrollr { 0% { transform: translateX(0); } 100% { transform: translateX(300px); } }
+    .firefly { animation: ffdrift var(--fd,5s) ease-in-out infinite alternate, ffpulse var(--fp,2.5s) ease-in-out infinite; }
+    @keyframes ffdrift { 0% { transform: translate(0,0); } 100% { transform: translate(var(--dx,8px),var(--dy,-12px)); } }
+    @keyframes ffpulse { 0%,100% { opacity:0.1; } 50% { opacity:0.9; } }
+    .moon-glow { animation: moonglow 5s ease-in-out infinite alternate; }
+    @keyframes moonglow { 0% { opacity:0.08; } 100% { opacity:0.18; } }
+    .star-twinkle { animation: startwinkle var(--st,3s) ease-in-out infinite alternate; }
+    @keyframes startwinkle { 0% { opacity:var(--so,0.5); } 100% { opacity:0.08; } }
+
+    /* SMILE BUTTON */
+    .smile-section { display:flex; flex-direction:column; align-items:center; padding:2.5rem 2rem; position:relative; }
+    .smile-ornament { display:flex; align-items:center; gap:1rem; width:100%; max-width:420px; margin-bottom:1.25rem; }
+    .smile-ornament-line { flex:1; height:0.5px; background:linear-gradient(to right, transparent, #C9893A, transparent); opacity:0.3; }
+    .smile-ornament-glyph { font-size:0.75rem; color:#C9893A; opacity:0.5; letter-spacing:0.2em; font-family:'Playfair Display',Georgia,serif; font-style:italic; white-space:nowrap; }
+    .smile-tagline { font-family:'Playfair Display',Georgia,serif; font-style:italic; font-size:0.85rem; color:#6B5540; margin-bottom:1.25rem; letter-spacing:0.02em; }
+    .smile-btn-wrap { position:relative; }
+    .smile-btn-glow { position:absolute; inset:-12px; border-radius:60px; background:radial-gradient(ellipse, rgba(201,137,58,0.12) 0%, transparent 70%); opacity:0; transition:opacity 0.4s; pointer-events:none; }
+    .smile-btn-wrap:hover .smile-btn-glow { opacity:1; }
+    .smile-btn { display:inline-flex; align-items:center; gap:0.85rem; background:linear-gradient(135deg, #2C2318 0%, #1C1714 100%); border:1px solid #C9893A; border-radius:50px; padding:0.9rem 2.5rem; cursor:pointer; font-family:'Playfair Display',Georgia,serif; font-style:italic; font-size:1rem; font-weight:400; letter-spacing:0.03em; color:#C9893A; transition:background 0.3s, color 0.3s, border-color 0.3s, transform 0.2s, box-shadow 0.3s; position:relative; box-shadow:0 2px 20px rgba(0,0,0,0.4), inset 0 1px 0 rgba(201,137,58,0.1); }
+    .smile-btn:hover:not(:disabled) { background:linear-gradient(135deg, #C9893A 0%, #A8702A 100%); color:#1C1714; transform:translateY(-2px); box-shadow:0 8px 30px rgba(201,137,58,0.3), 0 2px 8px rgba(0,0,0,0.4); }
+    .smile-btn:disabled { border-color:#4A7C82; color:#4A7C82; cursor:default; transform:none; background:linear-gradient(135deg, #1C2320 0%, #1C1714 100%); box-shadow:none; }
+    .smile-btn.felt { border-color:#4A7C82; color:#4A7C82; box-shadow:0 0 20px rgba(74,124,130,0.15); }
+    .smile-btn-dragon { flex-shrink:0; transition:transform 0.4s ease; }
+    .smile-btn.felt .smile-btn-dragon { animation:dragonStir 0.6s ease forwards; }
+    .smile-sub { margin-top:1rem; font-size:0.65rem; color:#3A2E22; text-transform:uppercase; letter-spacing:0.12em; }
+    @keyframes dragonStir { 0%{transform:scale(1) rotate(0)} 40%{transform:scale(1.3) rotate(-15deg)} 70%{transform:scale(1.15) rotate(8deg)} 100%{transform:scale(1) rotate(0)} }
+    @media(prefers-reduced-motion:reduce){ .smile-btn{ transition:none; } @keyframes dragonStir{} }
   </style>
 </head>
 <body>
+
+  <!-- NAV -->
   <header>
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="../index.html" class="nav-brand">The <span>Somnolescent</span> Dragon</a>
+      <span class="nav-brand">The <span>Somnolescent</span> Dragon</span>
       <ul class="nav-links">
-        <li><a href="../index.html#collections">Collections</a></li>
-        <li><a href="/games/">Games</a></li>
-        <li><a href="../whats-new.html">What's New</a></li>
-        <li><a href="../suggest.html">Suggest a theme</a></li>
-        <li><a href="../help.html">Help</a></li>
-        <li><a href="../about.html">About the art</a></li>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="games/index.html">Games</a></li>
+        <li><a href="whats-new.html">What's New</a></li>
+        <li><a href="suggest.html">Suggest a theme</a></li>
+        <li><a href="help.html">Help</a></li>
+        <li><a href="about.html">About the art</a></li>
       </ul>
     </nav>
   </header>
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="../index.html">🐉 Home</a>
-    <span class="breadcrumb-sep">·</span>
-    <span class="breadcrumb-current">Games</span>
-  </nav>
+
   <main>
-    <div class="cat-hero">
-      <p class="cat-eyebrow">The Dragon's Arcade</p>
-      <h1 class="cat-title">Games</h1>
-      <p class="cat-description">Free browser games from the dragon's hoard. No downloads, no sign-ups. Click a card, then play.</p>
-      <div class="cat-stats">
-        <div class="cat-stat"><strong>1</strong>Game</div>
-        <div class="cat-stat"><strong>Free</strong>To play</div>
-        <div class="cat-stat"><strong>Browser</strong>No install</div>
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Welcome">
+      <!-- Fallback gradient -->
+      <div class="hero-bg"></div>
+
+      <!-- BANNER LAYERS — JavaScript cycles these -->
+      <div class="banner-layer" id="banner-0" aria-hidden="true"></div>
+      <div class="banner-layer" id="banner-1" aria-hidden="true"></div>
+      <div class="banner-layer" id="banner-2" aria-hidden="true"></div>
+      <div class="banner-layer" id="banner-3" aria-hidden="true"></div>
+      <div class="banner-layer" id="banner-4" aria-hidden="true"></div>
+
+      <!-- Overlay keeps text readable over any image -->
+      <div class="banner-overlay" aria-hidden="true"></div>
+      <canvas class="firefly-canvas" id="firefly-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-content">
+        <h1 class="hero-title">The Somnolescent Dragon</h1>
+        <p class="hero-tagline">Where we purposefully place and cycle curated AI art for your enjoyment and your desktop's enjoyment too.</p>
+        <div class="hero-divider" aria-hidden="true"></div>
+        <p class="hero-sub">Free ultrawide 21:9 wallpapers &mdash; always growing</p>
+        <p class="hero-privacy">No accounts. No ads. No noise. Just art.</p>
       </div>
+    </section>
     </div>
-    <section class="collections-section" aria-label="Games">
-      <p class="section-eyebrow">Choose your adventure</p>
-      <div class="collections-grid">
-        <a class="collection-card game-card" href="/games/spider-realm/">
-          <div class="game-thumb" aria-hidden="true">🕷️</div>
-          <div class="collection-body">
-            <p class="collection-name">Descent into the Spider Realm</p>
-            <div class="game-tags">
-              <span class="game-tag">Dungeon crawler</span>
-              <span class="game-tag">Retro</span>
+
+    <!-- FRESH FROM THE DRAGON -->
+    <section class="fresh-section" aria-label="Fresh from the Dragon">
+      <p class="section-eyebrow">Fresh from the dragon</p>
+      <p class="fresh-eyebrow-sub">Five wallpapers dreamed and chosen by the Dragon — not found anywhere else on the site.</p>
+      <div class="fresh-strip" role="list" id="fresh-strip">
+        <div class="fresh-card" role="listitem" data-src="https://pub-aac32561dff64c60bd8e53ad066e98ba.r2.dev/fresh/dragons-private-selection_1.png" data-name="dragons-private-selection_1" data-idx="0" tabindex="0">
+          <div class="fresh-thumb">
+            <img src="https://pub-aac32561dff64c60bd8e53ad066e98ba.r2.dev/fresh/dragons-private-selection_1.png" alt="Dragon's Private Selection 1" loading="lazy" />
+            <div class="fresh-overlay">
+              <span class="fresh-dl-btn">🔍 Preview</span>
             </div>
-            <p class="collection-desc">A first-person dungeon crawl in the spirit of the classic Might &amp; Magic era. Gather your party, descend into the dark, and see what is spinning down there.</p>
-            <span class="play-btn">Play now</span>
-            <span class="collection-meta">Release V1 · Plays in your browser</span>
           </div>
-        </a>
-        <div class="collection-card game-card soon" aria-label="More games coming">
-          <div class="game-thumb" aria-hidden="true">🐉</div>
-          <div class="collection-body">
-            <p class="collection-name">More games stirring…</p>
-            <p class="collection-desc">The dragon is dreaming up the next one. Check back soon.</p>
-            <span class="collection-meta">Coming eventually</span>
+          <div class="fresh-card-footer">
+            <span class="fresh-card-label">Dreamed by the Dragon</span>
+          </div>
+        </div>
+        <div class="fresh-card" role="listitem" data-src="https://pub-aac32561dff64c60bd8e53ad066e98ba.r2.dev/fresh/dragons-private-selection_2.png" data-name="dragons-private-selection_2" data-idx="1" tabindex="0">
+          <div class="fresh-thumb">
+            <img src="https://pub-aac32561dff64c60bd8e53ad066e98ba.r2.dev/fresh/dragons-private-selection_2.png" alt="Dragon's Private Selection 2" loading="lazy" />
+            <div class="fresh-overlay">
+              <span class="fresh-dl-btn">🔍 Preview</span>
+            </div>
+          </div>
+          <div class="fresh-card-footer">
+            <span class="fresh-card-label">Dreamed by the Dragon</span>
+          </div>
+        </div>
+        <div class="fresh-card" role="listitem" data-src="https://pub-aac32561dff64c60bd8e53ad066e98ba.r2.dev/fresh/dragons-private-selection_3.png" data-name="dragons-private-selection_3" data-idx="2" tabindex="0">
+          <div class="fresh-thumb">
+            <img src="https://pub-aac32561dff64c60bd8e53ad066e98ba.r2.dev/fresh/dragons-private-selection_3.png" alt="Dragon's Private Selection 3" loading="lazy" />
+            <div class="fresh-overlay">
+              <span class="fresh-dl-btn">🔍 Preview</span>
+            </div>
+          </div>
+          <div class="fresh-card-footer">
+            <span class="fresh-card-label">Dreamed by the Dragon</span>
+          </div>
+        </div>
+        <div class="fresh-card" role="listitem" data-src="https://pub-aac32561dff64c60bd8e53ad066e98ba.r2.dev/fresh/dragons-private-selection_4.png" data-name="dragons-private-selection_4" data-idx="3" tabindex="0">
+          <div class="fresh-thumb">
+            <img src="https://pub-aac32561dff64c60bd8e53ad066e98ba.r2.dev/fresh/dragons-private-selection_4.png" alt="Dragon's Private Selection 4" loading="lazy" />
+            <div class="fresh-overlay">
+              <span class="fresh-dl-btn">🔍 Preview</span>
+            </div>
+          </div>
+          <div class="fresh-card-footer">
+            <span class="fresh-card-label">Dreamed by the Dragon</span>
+          </div>
+        </div>
+        <div class="fresh-card" role="listitem" data-src="https://pub-aac32561dff64c60bd8e53ad066e98ba.r2.dev/fresh/dragons-private-selection_5.png" data-name="dragons-private-selection_5" data-idx="4" tabindex="0">
+          <div class="fresh-thumb">
+            <img src="https://pub-aac32561dff64c60bd8e53ad066e98ba.r2.dev/fresh/dragons-private-selection_5.png" alt="Dragon's Private Selection 5" loading="lazy" />
+            <div class="fresh-overlay">
+              <span class="fresh-dl-btn">🔍 Preview</span>
+            </div>
+          </div>
+          <div class="fresh-card-footer">
+            <span class="fresh-card-label">Dreamed by the Dragon</span>
           </div>
         </div>
       </div>
-      <p class="play-note">Best on a desktop or laptop with the sound on. Your progress is saved in your own browser, so clearing your browser data will clear your saves.</p>
     </section>
+
+    <!-- SMILE BUTTON -->
+    <section class="smile-section" aria-label="Leave a smile">
+      <div class="smile-ornament">
+        <div class="smile-ornament-line"></div>
+        <span class="smile-ornament-glyph">✦ the dragon stirs ✦</span>
+        <div class="smile-ornament-line"></div>
+      </div>
+      <p class="smile-tagline">Did we make you smile today?</p>
+      <div class="smile-btn-wrap">
+        <div class="smile-btn-glow"></div>
+        <button class="smile-btn" id="smile-btn" onclick="dragonSmile()">
+          <svg class="smile-btn-dragon" width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="12" cy="15" rx="7" ry="5" fill="currentColor" opacity="0.15" stroke="currentColor" stroke-width="0.8"/>
+            <ellipse cx="17" cy="10" rx="4.5" ry="3.5" fill="currentColor" opacity="0.15" stroke="currentColor" stroke-width="0.8"/>
+            <ellipse cx="20.5" cy="11" rx="2" ry="1.5" fill="none" stroke="currentColor" stroke-width="0.6"/>
+            <path d="M17 8.5 Q18 7 19 8.5" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" fill="none"/>
+            <path d="M9 13 Q5 8 7 14 Q9 12 9 14Z" fill="currentColor" opacity="0.5" stroke="currentColor" stroke-width="0.5"/>
+            <path d="M7 16 Q3 18 2 14" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" fill="none"/>
+            <path d="M11 11 L11.5 8 M13 10.5 L13.5 7 M15 11 L15.5 8.5" stroke="currentColor" stroke-width="0.6" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+          <span class="smile-btn-text">Leave a Smile for the Dragon</span>
+        </button>
+      </div>
+      <p class="smile-sub" id="smile-sub">Free to give · means the world</p>
+    </section>
+
+    <!-- CATEGORY GRID -->
+    <section class="gallery-section" id="collections" aria-label="Browse all collections">
+      <p class="section-eyebrow">Browse the collections</p>
+      <div class="category-grid">
+
+        <a class="cat-card" href="flights-of-fantasy/index.html" data-slug="flights-of-fantasy">
+          
+          <div class="cat-thumb">
+            <div class="cat-thumb-layer" data-layer="0"></div>
+            <div class="cat-thumb-layer" data-layer="1"></div>
+            <div class="cat-thumb-layer" data-layer="2"></div>
+            <div class="cat-thumb-placeholder">🌿</div>
+          </div>
+          <span class="cat-icon" aria-hidden="true">🌿</span>
+          <p class="cat-name">Flights of Fantasy</p>
+          <p class="cat-desc">Warm fantasy adventures<br>filled with whimsy, wonder,<br>and impossible places.</p>
+          <span class="cat-size"><span>3 collections</span><span>84 wallpapers</span></span>
+        </a>
+
+        <a class="cat-card" href="dreamscapes/index.html" data-slug="dreamscapes">
+          <div class="cat-thumb">
+            <div class="cat-thumb-layer" data-layer="0"></div>
+            <div class="cat-thumb-layer" data-layer="1"></div>
+            <div class="cat-thumb-layer" data-layer="2"></div>
+            <div class="cat-thumb-placeholder">🌫️</div>
+          </div>
+          <span class="cat-icon" aria-hidden="true">🌫️</span>
+          <p class="cat-name">Dreamscapes</p>
+          <p class="cat-desc">Surreal ethereal worlds<br>shaped like dreams, memories,<br>and half-remembered places.</p>
+          <span class="cat-size"><span>3 collections</span><span>76 wallpapers</span></span>
+        </a>
+
+        <a class="cat-card" href="cosmic-codex/index.html" data-slug="cosmic-codex">
+          <div class="cat-thumb">
+            <div class="cat-thumb-layer" data-layer="0"></div>
+            <div class="cat-thumb-layer" data-layer="1"></div>
+            <div class="cat-thumb-layer" data-layer="2"></div>
+            <div class="cat-thumb-placeholder">🪐</div>
+          </div>
+          <span class="cat-icon" aria-hidden="true">🪐</span>
+          <p class="cat-name">Cosmic Codex</p>
+          <p class="cat-desc">Planets and alien worlds,<br>ancient remnants, and wonders<br>scattered among the stars.</p>
+          <span class="cat-size"><span>3 collections</span><span>64 wallpapers</span></span>
+        </a>
+
+        <a class="cat-card" href="castles-and-keeps/index.html" data-slug="castles-and-keeps">
+          
+          <div class="cat-thumb">
+            <div class="cat-thumb-layer" data-layer="0"></div>
+            <div class="cat-thumb-layer" data-layer="1"></div>
+            <div class="cat-thumb-layer" data-layer="2"></div>
+            <div class="cat-thumb-placeholder">🏰</div>
+          </div>
+          <span class="cat-icon" aria-hidden="true">🏰</span>
+          <p class="cat-name">Castles and Keeps</p>
+          <p class="cat-desc">Historic castles and keeps<br>from Europe, Japan, India,<br>and remarkable lands beyond.</p>
+          <span class="cat-size"><span>3 collections</span><span>68 wallpapers</span></span>
+        </a>
+
+        <a class="cat-card" href="wondrous-water/index.html" data-slug="wondrous-water">
+          <div class="cat-thumb">
+            <div class="cat-thumb-layer" data-layer="0"></div>
+            <div class="cat-thumb-layer" data-layer="1"></div>
+            <div class="cat-thumb-layer" data-layer="2"></div>
+            <div class="cat-thumb-placeholder">🌊</div>
+          </div>
+          <span class="cat-icon" aria-hidden="true">🌊</span>
+          <p class="cat-name">Wondrous Water</p>
+          <p class="cat-desc">Waterfalls through wilderness,<br>cities, ruins, and strange<br>perspectives rarely imagined.</p>
+          <span class="cat-size"><span>4 collections</span><span>100 wallpapers</span></span>
+        </a>
+
+        <a class="cat-card" href="musical-spice/index.html" data-slug="musical-spice">
+          <div class="cat-thumb">
+            <div class="cat-thumb-layer" data-layer="0"></div>
+            <div class="cat-thumb-layer" data-layer="1"></div>
+            <div class="cat-thumb-layer" data-layer="2"></div>
+            <div class="cat-thumb-placeholder">🎻</div>
+          </div>
+          <span class="cat-icon" aria-hidden="true">🎻</span>
+          <p class="cat-name">Musical Spice</p>
+          <p class="cat-desc">Musical instruments placed<br>in extraordinary, surreal,<br>and unexpected settings.</p>
+          <span class="cat-size"><span>3 collections</span><span>82 wallpapers</span></span>
+        </a>
+
+        <a class="cat-card" href="halloween-and-haunts/index.html" data-slug="halloween-and-haunts">
+          
+          <div class="cat-thumb">
+            <div class="cat-thumb-layer" data-layer="0"></div>
+            <div class="cat-thumb-layer" data-layer="1"></div>
+            <div class="cat-thumb-layer" data-layer="2"></div>
+            <div class="cat-thumb-placeholder">🕯️</div>
+          </div>
+          <span class="cat-icon" aria-hidden="true">🕯️</span>
+          <p class="cat-name">Halloween and Haunts</p>
+          <p class="cat-desc">Charming autumn spookiness,<br>atmospheric, playful, and<br>haunting without the horror.</p>
+          <span class="cat-size"><span>3 collections</span><span>84 wallpapers</span></span>
+        </a>
+
+        <a class="cat-card" href="winters-embrace/index.html" data-slug="winters-embrace">
+          <div class="cat-thumb">
+            <div class="cat-thumb-layer" data-layer="0"></div>
+            <div class="cat-thumb-layer" data-layer="1"></div>
+            <div class="cat-thumb-layer" data-layer="2"></div>
+            <div class="cat-thumb-placeholder">❄️</div>
+          </div>
+          <span class="cat-icon" aria-hidden="true">❄️</span>
+          <p class="cat-name">Winter's Embrace</p>
+          <p class="cat-desc">Cold beauty in silver-blue,<br>stark landscapes, quiet light,<br>and deep winter atmosphere.</p>
+          <span class="cat-size"><span>3 collections</span><span>60 wallpapers</span></span>
+        </a>
+
+        <a class="cat-card" href="christmas-heart/index.html" data-slug="christmas-heart">
+          <div class="cat-thumb">
+            <div class="cat-thumb-layer" data-layer="0"></div>
+            <div class="cat-thumb-layer" data-layer="1"></div>
+            <div class="cat-thumb-layer" data-layer="2"></div>
+            <div class="cat-thumb-placeholder">🕯️</div>
+          </div>
+          <span class="cat-icon" aria-hidden="true">🕯️</span>
+          <p class="cat-name">Christmas Heart</p>
+          <p class="cat-desc">Festive warmth, Yule magic,<br>snowy wonder, and glowing<br>ultrawide holiday splendor.</p>
+          <span class="cat-size"><span>3 collections</span><span>68 wallpapers</span></span>
+        </a>
+
+        <a class="cat-card" href="magical-miscellany/index.html" data-slug="magical-miscellany">
+          <div class="cat-thumb">
+            <div class="cat-thumb-layer" data-layer="0"></div>
+            <div class="cat-thumb-layer" data-layer="1"></div>
+            <div class="cat-thumb-layer" data-layer="2"></div>
+            <div class="cat-thumb-placeholder">🍂</div>
+          </div>
+          <span class="cat-icon" aria-hidden="true">🍂</span>
+          <p class="cat-name">Magical Miscellany</p>
+          <p class="cat-desc">Other holidays and autumn,<br>Thanksgiving, odd wonders,<br>and everything in between.</p>
+          <span class="cat-size"><span>2 collections</span><span>48 wallpapers</span></span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- YOUTUBE CROSS-PLUG -->
+    <div class="yt-plug">
+      <a class="yt-plug-inner" href="https://www.youtube.com/@theweatheredlantern" target="_blank" rel="noopener">
+        <div class="yt-plug-text">
+          <p>📺 Weathered Lantern Tales</p>
+          <p>If you love music and stories, visit our YouTube channel.</p>
+        </div>
+        <span class="yt-plug-cta">Visit on YouTube</span>
+      </a>
+    </div>
+
   </main>
+
+    <!-- BOTTOM SCENE -->
+    <div class="dragon-scene" aria-hidden="true">
+      <svg width="100%" viewBox="0 0 1200 260" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0C1410"/>
+            <stop offset="100%" stop-color="#141E16"/>
+          </linearGradient>
+          <linearGradient id="g-ground" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#101808"/>
+            <stop offset="100%" stop-color="#080C06"/>
+          </linearGradient>
+          <linearGradient id="g-fog1" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#1A2A18" stop-opacity="0"/>
+            <stop offset="20%" stop-color="#1A2A18" stop-opacity="0.8"/>
+            <stop offset="80%" stop-color="#1A2A18" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#1A2A18" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="g-fog2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#142212" stop-opacity="0"/>
+            <stop offset="30%" stop-color="#142212" stop-opacity="0.6"/>
+            <stop offset="70%" stop-color="#142212" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#142212" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="260" fill="url(#g-sky)"/>
+        <circle cx="600" cy="40" r="75" fill="#C9893A" opacity="0.06" class="moon-glow"/>
+        <circle cx="600" cy="40" r="50" fill="#D4A050" opacity="0.10" class="moon-glow"/>
+        <circle cx="600" cy="40" r="30" fill="#E8B860" opacity="0.16" class="moon-glow"/>
+        <circle cx="600" cy="40" r="21" fill="#E8C060" opacity="0.95"/>
+        <circle cx="610" cy="36" r="17" fill="#0E1812" opacity="0.96"/>
+        <circle cx="594" cy="45" r="7" fill="#F8E090" opacity="0.3"/>
+        <circle class="star-twinkle" style="--st:3.2s;--so:0.65" cx="80" cy="22" r="1.2" fill="#D4B870"/>
+        <circle class="star-twinkle" style="--st:2.8s;--so:0.5" cx="180" cy="12" r="0.9" fill="#C8C880"/>
+        <circle class="star-twinkle" style="--st:4.1s;--so:0.6" cx="290" cy="28" r="1" fill="#D4B870"/>
+        <circle class="star-twinkle" style="--st:3.5s;--so:0.75" cx="420" cy="10" r="1.2" fill="#C8C880"/>
+        <circle class="star-twinkle" style="--st:2.6s;--so:0.5" cx="500" cy="32" r="0.8" fill="#D4B870"/>
+        <circle class="star-twinkle" style="--st:3.9s;--so:0.65" cx="720" cy="18" r="1" fill="#C8C880"/>
+        <circle class="star-twinkle" style="--st:2.4s;--so:0.6" cx="820" cy="28" r="0.9" fill="#D4B870"/>
+        <circle class="star-twinkle" style="--st:4.3s;--so:0.75" cx="950" cy="14" r="1.2" fill="#C8C880"/>
+        <circle class="star-twinkle" style="--st:3.1s;--so:0.5" cx="1060" cy="25" r="0.8" fill="#D4B870"/>
+        <circle class="star-twinkle" style="--st:2.9s;--so:0.65" cx="1150" cy="18" r="1" fill="#C8C880"/>
+        <circle class="star-twinkle" style="--st:3.7s;--so:0.55" cx="140" cy="38" r="0.7" fill="#D4B870"/>
+        <circle class="star-twinkle" style="--st:4.5s;--so:0.5" cx="380" cy="20" r="0.8" fill="#C8C880"/>
+        <circle class="star-twinkle" style="--st:2.7s;--so:0.65" cx="660" cy="35" r="0.7" fill="#D4B870"/>
+        <circle class="star-twinkle" style="--st:3.4s;--so:0.6" cx="1100" cy="38" r="0.9" fill="#C8C880"/>
+        <g opacity="0.4" fill="#0A1408">
+          <polygon points="80,180 95,120 110,180"/><rect x="93" y="178" width="4" height="12"/>
+          <polygon points="160,185 178,118 196,185"/><rect x="176" y="183" width="4" height="12"/>
+          <polygon points="280,182 295,122 310,182"/><rect x="293" y="180" width="4" height="12"/>
+          <polygon points="420,183 437,117 454,183"/><rect x="435" y="181" width="4" height="12"/>
+          <polygon points="560,181 575,121 590,181"/><rect x="573" y="179" width="4" height="12"/>
+          <polygon points="700,183 717,119 734,183"/><rect x="715" y="181" width="4" height="12"/>
+          <polygon points="840,180 855,122 870,180"/><rect x="853" y="178" width="4" height="12"/>
+          <polygon points="980,182 997,118 1014,182"/><rect x="995" y="180" width="4" height="12"/>
+          <polygon points="1110,181 1125,123 1140,181"/><rect x="1123" y="179" width="4" height="12"/>
+        </g>
+        <g class="fog-roll" style="--fd:22s"><rect x="-300" y="175" width="1800" height="45" fill="url(#g-fog1)" opacity="0.9"/></g>
+        <g class="fog-roll-r" style="--fd:28s"><rect x="-200" y="185" width="1800" height="35" fill="url(#g-fog2)" opacity="0.7"/></g>
+        <g class="tree-sway" style="--d:4.2s;--r1:-1.2deg;--r2:1.5deg;transform-origin:30px 220px"><polygon points="10,220 30,130 50,220" fill="#142010"/><polygon points="16,220 30,145 44,220" fill="#1A2A14"/><rect x="27" y="218" width="6" height="20" fill="#0D1508"/></g>
+        <g class="tree-sway" style="--d:3.8s;--r1:-1.5deg;--r2:1.2deg;transform-origin:65px 225px"><polygon points="42,225 65,125 88,225" fill="#0F1A0C"/><polygon points="50,225 65,140 80,225" fill="#162112"/><rect x="62" y="223" width="6" height="18" fill="#0A1208"/></g>
+        <g class="tree-sway" style="--d:4.5s;--r1:-1deg;--r2:1.8deg;transform-origin:145px 222px"><polygon points="120,222 145,118 170,222" fill="#142010"/><polygon points="128,222 145,135 162,222" fill="#1C2A16"/><rect x="142" y="220" width="6" height="20" fill="#0D1508"/></g>
+        <g class="tree-sway" style="--d:3.6s;--r1:-1.8deg;--r2:1deg;transform-origin:195px 225px"><polygon points="175,225 195,132 215,225" fill="#0F1A0C"/><polygon points="182,225 195,145 208,225" fill="#162112"/><rect x="192" y="223" width="5" height="18" fill="#0A1208"/></g>
+        <g class="tree-sway" style="--d:4.8s;--r1:-1.3deg;--r2:1.6deg;transform-origin:310px 220px"><polygon points="284,220 310,115 336,220" fill="#142010"/><polygon points="292,220 310,132 328,220" fill="#1C2A16"/><rect x="307" y="218" width="6" height="22" fill="#0D1508"/></g>
+        <g class="tree-sway" style="--d:3.9s;--r1:-1.6deg;--r2:1.1deg;transform-origin:365px 224px"><polygon points="342,224 365,128 388,224" fill="#0F1A0C"/><polygon points="350,224 365,142 380,224" fill="#162112"/><rect x="362" y="222" width="6" height="19" fill="#0A1208"/></g>
+        <g class="tree-sway" style="--d:5.1s;--r1:-1.1deg;--r2:1.7deg;transform-origin:480px 218px"><polygon points="452,218 480,110 508,218" fill="#142010"/><polygon points="460,218 480,128 500,218" fill="#1C2A16"/><rect x="477" y="216" width="6" height="24" fill="#0D1508"/></g>
+        <g class="tree-sway" style="--d:4.1s;--r1:-1.7deg;--r2:1.3deg;transform-origin:538px 222px"><polygon points="514,222 538,124 562,222" fill="#0F1A0C"/><polygon points="522,222 538,138 554,222" fill="#162112"/><rect x="535" y="220" width="5" height="20" fill="#0A1208"/></g>
+        <g class="tree-sway" style="--d:4.4s;--r1:-1.4deg;--r2:1.5deg;transform-origin:660px 219px"><polygon points="634,219 660,112 686,219" fill="#142010"/><polygon points="642,219 660,130 678,219" fill="#1C2A16"/><rect x="657" y="217" width="6" height="22" fill="#0D1508"/></g>
+        <g class="tree-sway" style="--d:3.7s;--r1:-1.5deg;--r2:1.4deg;transform-origin:715px 223px"><polygon points="692,223 715,126 738,223" fill="#0F1A0C"/><polygon points="700,223 715,140 730,223" fill="#162112"/><rect x="712" y="221" width="6" height="19" fill="#0A1208"/></g>
+        <g class="tree-sway" style="--d:4.7s;--r1:-1.2deg;--r2:1.6deg;transform-origin:835px 220px"><polygon points="808,220 835,114 862,220" fill="#142010"/><polygon points="816,220 835,132 854,220" fill="#1C2A16"/><rect x="832" y="218" width="6" height="22" fill="#0D1508"/></g>
+        <g class="tree-sway" style="--d:3.5s;--r1:-1.8deg;--r2:1.2deg;transform-origin:888px 224px"><polygon points="865,224 888,128 911,224" fill="#0F1A0C"/><polygon points="873,224 888,142 903,224" fill="#162112"/><rect x="885" y="222" width="5" height="19" fill="#0A1208"/></g>
+        <g class="tree-sway" style="--d:4.3s;--r1:-1.3deg;--r2:1.5deg;transform-origin:1010px 219px"><polygon points="984,219 1010,113 1036,219" fill="#142010"/><polygon points="992,219 1010,130 1028,219" fill="#1C2A16"/><rect x="1007" y="217" width="6" height="22" fill="#0D1508"/></g>
+        <g class="tree-sway" style="--d:3.9s;--r1:-1.5deg;--r2:1.3deg;transform-origin:1063px 223px"><polygon points="1040,223 1063,126 1086,223" fill="#0F1A0C"/><polygon points="1048,223 1063,140 1078,223" fill="#162112"/><rect x="1060" y="221" width="5" height="19" fill="#0A1208"/></g>
+        <g class="tree-sway" style="--d:4.6s;--r1:-1.1deg;--r2:1.7deg;transform-origin:1155px 220px"><polygon points="1130,220 1155,116 1180,220" fill="#142010"/><polygon points="1138,220 1155,132 1172,220" fill="#1C2A16"/><rect x="1152" y="218" width="6" height="22" fill="#0D1508"/></g>
+        <g class="tree-sway" style="--d:3.8s;--r1:-1.6deg;--r2:1.2deg;transform-origin:1195px 224px"><polygon points="1175,224 1195,130 1215,224" fill="#0F1A0C"/><polygon points="1182,224 1195,143 1208,224" fill="#162112"/><rect x="1192" y="222" width="5" height="18" fill="#0A1208"/></g>
+        <g class="fog-roll" style="--fd:18s;animation-delay:-3s"><rect x="-300" y="205" width="1800" height="35" fill="url(#g-fog1)" opacity="0.85"/></g>
+        <g class="fog-roll-r" style="--fd:24s;animation-delay:-8s"><rect x="-200" y="215" width="1800" height="30" fill="url(#g-fog2)" opacity="0.6"/></g>
+        <g class="fog-roll" style="--fd:30s"><rect x="-400" y="225" width="1800" height="25" fill="url(#g-fog1)" opacity="0.5"/></g>
+        <rect x="0" y="235" width="1200" height="25" fill="url(#g-ground)"/>
+        <g class="firefly" style="--fd:4.5s;--fp:2.8s;--dx:10px;--dy:-14px"><circle cx="100" cy="200" r="2" fill="#E8C060"/><circle cx="100" cy="200" r="4" fill="#E8C060" opacity="0.25"/></g>
+        <g class="firefly" style="--fd:5.8s;--fp:3.2s;--dx:-8px;--dy:-10px"><circle cx="250" cy="190" r="1.8" fill="#C9A840"/><circle cx="250" cy="190" r="3.5" fill="#C9A840" opacity="0.25"/></g>
+        <g class="firefly" style="--fd:4s;--fp:2.4s;--dx:12px;--dy:-16px"><circle cx="430" cy="198" r="2" fill="#E8C060"/><circle cx="430" cy="198" r="4" fill="#E8C060" opacity="0.25"/></g>
+        <g class="firefly" style="--fd:6.2s;--fp:3s;--dx:-10px;--dy:-12px"><circle cx="590" cy="188" r="1.8" fill="#C9A840"/><circle cx="590" cy="188" r="3.5" fill="#C9A840" opacity="0.25"/></g>
+        <g class="firefly" style="--fd:4.8s;--fp:2.6s;--dx:8px;--dy:-18px"><circle cx="760" cy="195" r="2" fill="#E8C060"/><circle cx="760" cy="195" r="4" fill="#E8C060" opacity="0.25"/></g>
+        <g class="firefly" style="--fd:5.2s;--fp:3.4s;--dx:-12px;--dy:-10px"><circle cx="920" cy="200" r="1.8" fill="#C9A840"/><circle cx="920" cy="200" r="3.5" fill="#C9A840" opacity="0.25"/></g>
+        <g class="firefly" style="--fd:4.3s;--fp:2.9s;--dx:9px;--dy:-15px"><circle cx="1080" cy="192" r="2" fill="#E8C060"/><circle cx="1080" cy="192" r="4" fill="#E8C060" opacity="0.25"/></g>
+      </svg>
+    </div>
+
+  <!-- FOOTER -->
   <footer>
     <div class="site-footer">
       <span class="footer-brand">The Somnolescent Dragon</span>
       <ul class="footer-links">
-        <li><a href="../whats-new.html">What's New</a></li>
-        <li><a href="../suggest.html">Suggest a theme</a></li>
-        <li><a href="../help.html">Help</a></li>
-        <li><a href="../about.html">About the art</a></li>
+        <li><a href="games/index.html">Games</a></li>
+        <li><a href="whats-new.html">What's New</a></li>
+        <li><a href="suggest.html">Suggest a theme</a></li>
+        <li><a href="help.html">Help</a></li>
+        <li><a href="about.html">About the art</a></li>
       </ul>
       <p class="footer-disclosure">All wallpapers created using AI image generation, directed by fully detailed cinematic prompts and curated for quality. Free for personal desktop use.</p>
     </div>
   </footer>
+
+  <script>
+    // ============================================================
+    // CYCLING BANNER
+    // EASY TO CHANGE: swap R2 URLs below when images are ready
+    // Keep filenames as banner_1.png through banner_5.png in R2
+    // ============================================================
+    (function() {
+      var BANNER_IMAGES = [
+        'https://pub-aac32561dff64c60bd8e53ad066e98ba.r2.dev/banners/banner_1.webp',
+        'https://pub-aac32561dff64c60bd8e53ad066e98ba.r2.dev/banners/banner_2.webp',
+        'https://pub-aac32561dff64c60bd8e53ad066e98ba.r2.dev/banners/banner_3.webp',
+        'https://pub-aac32561dff64c60bd8e53ad066e98ba.r2.dev/banners/banner_4.webp',
+        'https://pub-aac32561dff64c60bd8e53ad066e98ba.r2.dev/banners/banner_5.webp'
+      ];
+
+      var DURATION = 10000;  // 10 seconds — EASY TO CHANGE
+      var FADE     = 1500;   // 1.5 second crossfade — EASY TO CHANGE
+
+      var layers  = [];
+      for (var i = 0; i < 5; i++) {
+        var el = document.getElementById('banner-' + i);
+        if (el) layers.push(el);
+      }
+
+      if (!layers.length || !BANNER_IMAGES.length) return;
+
+      // Preload all images silently
+      BANNER_IMAGES.forEach(function(src, i) {
+        var img = new Image();
+        img.onload = function() {
+          layers[i].style.backgroundImage = 'url(' + src + ')';
+        };
+        img.src = src;
+      });
+
+      var current = 0;
+
+      function showBanner(index) {
+        layers.forEach(function(l) { l.classList.remove('active'); });
+        layers[index].classList.add('active');
+      }
+
+      // Show first banner immediately
+      showBanner(0);
+
+      // Cycle every DURATION ms
+      setInterval(function() {
+        current = (current + 1) % BANNER_IMAGES.length;
+        showBanner(current);
+      }, DURATION);
+
+    })();
+  </script>
+
+  <style>
+    @keyframes twinkle {
+      0%, 100% { opacity: inherit; }
+      50% { opacity: 0.05; }
+    }
+
+     20% { opacity:0.7; } 80% { opacity:0.5; } 100% { transform: translate(var(--lx,30px), 80px) rotate(var(--lr,120deg)); opacity:0; } }
+
+    /* ============================================================
+       SHIMMER / SHINE EFFECT ON CARD HOVER
+       EASY TO CHANGE: shimmer color opacity and speed below
+    ============================================================ */
+    .cat-card {
+      overflow: hidden;
+    }
+
+    .cat-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0.08) 50%,
+        rgba(255,255,255,0) 100%
+      );
+      transform: skewX(-20deg);
+      transition: none;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cat-card:hover::after {
+      animation: shimmer 0.6s ease forwards;
+    }
+
+    @keyframes shimmer {
+      0%   { left: -75%; opacity: 1; }
+      100% { left: 125%; opacity: 1; }
+    }
+
+    .fresh-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0.08) 50%,
+        rgba(255,255,255,0) 100%
+      );
+      transform: skewX(-20deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .fresh-card:hover::after {
+      animation: shimmer 0.6s ease forwards;
+    }
+
+    .dragon-scene { width: 100%; display: block; margin-top: -2px; line-height: 0; }
+    .tree-sway { animation: treesway var(--d,4s) ease-in-out infinite alternate; }
+    @keyframes treesway { 0% { transform: rotate(var(--r1,-1.5deg)); } 100% { transform: rotate(var(--r2,1.5deg)); } }
+    .fog-roll { animation: fogroll var(--fd,20s) linear infinite; }
+    @keyframes fogroll { 0% { transform: translateX(0); } 100% { transform: translateX(-300px); } }
+    .fog-roll-r { animation: fogrollr var(--fd,25s) linear infinite; }
+    @keyframes fogrollr { 0% { transform: translateX(0); } 100% { transform: translateX(300px); } }
+    .firefly { animation: ffdrift var(--fd,5s) ease-in-out infinite alternate, ffpulse var(--fp,2.5s) ease-in-out infinite; }
+    @keyframes ffdrift { 0% { transform: translate(0,0); } 100% { transform: translate(var(--dx,8px),var(--dy,-12px)); } }
+    @keyframes ffpulse { 0%,100% { opacity:0.1; } 50% { opacity:0.9; } }
+    .moon-glow { animation: moonglow 5s ease-in-out infinite alternate; }
+    @keyframes moonglow { 0% { opacity:0.08; } 100% { opacity:0.18; } }
+    .star-twinkle { animation: startwinkle var(--st,3s) ease-in-out infinite alternate; }
+    @keyframes startwinkle { 0% { opacity:var(--so,0.5); } 100% { opacity:0.08; } }
+  </style>
+
+
+  <script>
+    // ============================================================
+    // FIREFLIES — warm amber drifting embers
+    // EASY TO CHANGE: COUNT, SIZE, SPEED, COLOR below
+    // ============================================================
+    (function() {
+      var canvas = document.getElementById('firefly-canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+
+      var COUNT  = 30;
+      var COLOR  = '180, 130, 50';
+      var SPEED  = 0.35;
+      var SIZE   = 2.5;
+
+      function resize() {
+        canvas.width  = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      var flies = [];
+      for (var i = 0; i < COUNT; i++) {
+        flies.push({
+          x:       Math.random() * canvas.width,
+          y:       Math.random() * canvas.height,
+          vx:      (Math.random() - 0.5) * SPEED,
+          vy:      -(Math.random() * SPEED + 0.1),
+          opacity: Math.random(),
+          opDir:   Math.random() > 0.5 ? 1 : -1,
+          opSpeed: 0.004 + Math.random() * 0.008,
+          size:    SIZE * (0.5 + Math.random() * 0.8),
+          wobble:  Math.random() * Math.PI * 2,
+          wobbleSpeed: 0.01 + Math.random() * 0.02
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        flies.forEach(function(f) {
+          f.opacity += f.opSpeed * f.opDir;
+          if (f.opacity >= 1)    { f.opacity = 1;    f.opDir = -1; }
+          if (f.opacity <= 0.05) { f.opacity = 0.05; f.opDir =  1; }
+          f.wobble += f.wobbleSpeed;
+          f.x += f.vx + Math.sin(f.wobble) * 0.3;
+          f.y += f.vy;
+          if (f.y < -10)             f.y = canvas.height + 10;
+          if (f.x < -10)             f.x = canvas.width  + 10;
+          if (f.x > canvas.width+10) f.x = -10;
+          var grd = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.size * 3);
+          grd.addColorStop(0,   'rgba(' + COLOR + ',' + f.opacity + ')');
+          grd.addColorStop(0.4, 'rgba(' + COLOR + ',' + (f.opacity * 0.4) + ')');
+          grd.addColorStop(1,   'rgba(' + COLOR + ',0)');
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.size * 3, 0, Math.PI * 2);
+          ctx.fillStyle = grd;
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.size * 0.4, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 220, 120,' + (f.opacity * 0.9) + ')';
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+  </script>
+
+  <script>
+    // ============================================================
+    // CATEGORY CARD CYCLING THUMBNAILS
+    // EASY TO CHANGE: DURATION, FADE, and R2 base URL below
+    // R2 folder structure: {slug}/thumbs/thumb_1.png, thumb_2.png, thumb_3.png
+    // ============================================================
+    (function() {
+      var R2 = 'https://pub-aac32561dff64c60bd8e53ad066e98ba.r2.dev';
+      var DURATION = 12000; // 12 seconds — EASY TO CHANGE
+      var COUNT = 3;        // images per category — EASY TO CHANGE
+
+      var cards = document.querySelectorAll('.cat-card[data-slug]');
+
+      cards.forEach(function(card, cardIndex) {
+        var slug = card.dataset.slug;
+        var layers = card.querySelectorAll('.cat-thumb-layer');
+        var current = 0;
+
+        // Preload and assign images
+        var images = [];
+        for (var i = 1; i <= COUNT; i++) {
+          images.push(R2 + '/' + slug + '/thumbs/thumb_' + i + '.webp');
+        }
+
+        // Preload silently
+        images.forEach(function(src, idx) {
+          var img = new Image();
+          img.onload = function() {
+            layers[idx].style.backgroundImage = 'url(' + src + ')';
+          };
+          img.src = src;
+        });
+
+        // Show first layer immediately
+        layers[0].classList.add('active');
+
+        // Stagger start time so cards don't all cycle together
+        var stagger = cardIndex * 1800;
+
+        setTimeout(function() {
+          setInterval(function() {
+            layers[current].classList.remove('active');
+            current = (current + 1) % COUNT;
+            layers[current].classList.add('active');
+          }, DURATION);
+        }, stagger);
+      });
+    })();
+  </script>
+
+
+
+  <!-- FRESH LIGHTBOX -->
+  <div class="lightbox" id="fresh-lightbox" role="dialog" aria-modal="true" aria-label="Dragon's Private Selection preview">
+    <button class="lightbox-close" id="fresh-lb-close" aria-label="Close preview">✕</button>
+    <button class="lightbox-prev" id="fresh-lb-prev" aria-label="Previous">‹</button>
+    <button class="lightbox-next" id="fresh-lb-next" aria-label="Next">›</button>
+    <div class="lightbox-inner">
+      <div class="lightbox-img-wrap">
+        <img id="fresh-lb-img" src="" alt="" />
+      </div>
+      <div class="lightbox-footer">
+        <div class="lightbox-info">
+          <p class="lightbox-title" id="fresh-lb-title"></p>
+          <p class="lightbox-meta">Ultrawide 21:9 &nbsp;·&nbsp; Dragon's Private Selection &nbsp;·&nbsp; Free download</p>
+        </div>
+        <div class="lightbox-actions">
+          <button class="dl-btn" id="fresh-dl-btn">⬇ Download</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // ============================================================
+    // FRESH FROM THE DRAGON LIGHTBOX
+    // ============================================================
+    var FRESH_WORKER = 'https://jolly-snowflake-8dd0.thomascox7509.workers.dev';
+    var FRESH_R2     = 'https://pub-aac32561dff64c60bd8e53ad066e98ba.r2.dev';
+
+    var freshImages = [
+      { src: FRESH_R2 + '/fresh/dragons-private-selection_1.png', name: 'dragons-private-selection_1' },
+      { src: FRESH_R2 + '/fresh/dragons-private-selection_2.png', name: 'dragons-private-selection_2' },
+      { src: FRESH_R2 + '/fresh/dragons-private-selection_3.png', name: 'dragons-private-selection_3' },
+      { src: FRESH_R2 + '/fresh/dragons-private-selection_4.png', name: 'dragons-private-selection_4' },
+      { src: FRESH_R2 + '/fresh/dragons-private-selection_5.png', name: 'dragons-private-selection_5' },
+    ];
+
+    var freshLightbox  = document.getElementById('fresh-lightbox');
+    var freshLbImg     = document.getElementById('fresh-lb-img');
+    var freshLbTitle   = document.getElementById('fresh-lb-title');
+    var freshLbClose   = document.getElementById('fresh-lb-close');
+    var freshLbPrev    = document.getElementById('fresh-lb-prev');
+    var freshLbNext    = document.getElementById('fresh-lb-next');
+    var freshDlBtn     = document.getElementById('fresh-dl-btn');
+    var freshCurrent   = 0;
+
+    // Force closed on load — safety reset
+    freshLightbox.classList.remove('open');
+    document.body.style.overflow = '';
+
+    // Wire cards via event delegation on fresh-strip
+    var strip = document.getElementById('fresh-strip');
+    if (strip) {
+      strip.addEventListener('click', function(e) {
+        var card = e.target.closest('.fresh-card[data-idx]');
+        if (!card) return;
+        freshCurrent = parseInt(card.dataset.idx, 10);
+        loadFreshLightbox(freshCurrent);
+        freshLightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    }
+    // dummy to avoid reference errors
+    function openFreshLightbox() {}
+
+    function loadFreshLightbox(index) {
+      var item = freshImages[index];
+      freshLbImg.src = item.src;
+      freshLbImg.alt = item.name;
+      freshLbTitle.textContent = item.name;
+      freshDlBtn.onclick = function() {
+        var workerSrc = item.src.replace(FRESH_R2, FRESH_WORKER);
+        var a = document.createElement('a');
+        a.href = workerSrc;
+        a.download = item.name + '.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      };
+    }
+
+    function closeFreshLightbox() {
+      freshLightbox.classList.remove('open');
+      document.body.style.overflow = '';
+      freshLbImg.src = '';
+    }
+
+    freshLbClose.addEventListener('click', closeFreshLightbox);
+    freshLightbox.addEventListener('click', function(e) { if (e.target === freshLightbox) closeFreshLightbox(); });
+
+    freshLbPrev.addEventListener('click', function() {
+      freshCurrent = (freshCurrent - 1 + freshImages.length) % freshImages.length;
+      loadFreshLightbox(freshCurrent);
+    });
+
+    freshLbNext.addEventListener('click', function() {
+      freshCurrent = (freshCurrent + 1) % freshImages.length;
+      loadFreshLightbox(freshCurrent);
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (!freshLightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeFreshLightbox();
+      if (e.key === 'ArrowLeft') { freshCurrent = (freshCurrent - 1 + freshImages.length) % freshImages.length; loadFreshLightbox(freshCurrent); }
+      if (e.key === 'ArrowRight') { freshCurrent = (freshCurrent + 1) % freshImages.length; loadFreshLightbox(freshCurrent); }
+    });
+  </script>
+  <script>
+    // SMILE BUTTON — per session, Cloudflare Worker counter
+    (function(){
+      const btn = document.getElementById('smile-btn');
+      const textEl = btn.querySelector('.smile-btn-text');
+      if(sessionStorage.getItem('dragon-smiled')){
+        textEl.textContent = 'The Dragon felt that';
+        btn.classList.add('felt');
+        btn.disabled = true;
+      }
+    })();
+
+    function dragonSmile(){
+      const btn = document.getElementById('smile-btn');
+      const textEl = btn.querySelector('.smile-btn-text');
+      if(btn.disabled) return;
+      // Lock immediately
+      btn.disabled = true;
+      sessionStorage.setItem('dragon-smiled','1');
+      // Animate and change text
+      btn.classList.add('felt');
+      textEl.textContent = 'Dragon Made Me Smile';
+      document.getElementById('smile-sub').textContent = 'Thank you — the dragon stirs ✨';
+      setTimeout(()=>{ textEl.textContent = 'The Dragon felt that'; }, 1800);
+      // Sparkle chime sound
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.08);
+          gain.gain.setValueAtTime(0, ctx.currentTime + i * 0.08);
+          gain.gain.linearRampToValueAtTime(0.18, ctx.currentTime + i * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.4);
+          osc.start(ctx.currentTime + i * 0.08);
+          osc.stop(ctx.currentTime + i * 0.08 + 0.4);
+        });
+      } catch(e) {}
+      // Ping Worker counter (fire and forget)
+      fetch('https://smile-counter.thomascox7509.workers.dev/smile', { method:'POST' }).catch(()=>{});
+    }
+  </script>
 </body>
 </html>
