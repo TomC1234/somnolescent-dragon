@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Descent into the Spider Realm</title>
+<meta name="author" content="Weathered Lantern">
+<meta name="copyright" content="© 2026 Weathered Lantern. All rights reserved.">
+<meta name="wl-release" content="WL-SR-V1-c87b24dea1cf">
+<!--
+  Descent into the Spider Realm · Weathered Lantern
+  © 2026 Weathered Lantern. All rights reserved.
+  Free for personal play. Please share the official link. Gameplay videos, livestreams, and reviews are welcome, including monetized ones.
+  We do not authorize resale, repackaging, rehosting, or redistribution of the game without prior written permission. No Steam release is currently authorized.
+  Official game page — https://somnolescent-dragon.com/games/
+-->
 <style>
 * { box-sizing: border-box }
 html,body { margin:0; width:100%; height:100%; overflow:hidden }
@@ -185,6 +195,9 @@ dialog.history #contents { min-height:0; overflow-y:auto; overscroll-behavior:co
 #startScreen:not(.unlocked) #pactHeading,
 #startScreen:not(.unlocked) #pactRow { display:none }
 #startScreen:not(.unlocked) #seedLabel { left:0; right:0; top:82%; text-align:center }
+#releaseCredit { position:absolute; bottom:4.5%; width:100%; text-align:center; pointer-events:none;
+  color:#debd87; font:1.32cqw/1 Georgia,serif; text-shadow:0 1px 3px #000 }
+#startScreen.unlocked #releaseCredit { bottom:1.15%; font-size:1.09cqw }
 #pactRow .tricky { --edge:#ffe12c; --title:#ffec57; --top:#483d0b; --base:#1c1705; --tab:#62500b }
 #pactRow .hard { --edge:#ff891a; --title:#ffa646; --top:#5a290a; --base:#240e04; --tab:#6d3009 }
 #pactRow .brutal { --edge:#ff3232; --title:#ff857b; --top:#5e1217; --base:#27060c; --tab:#741518 }
@@ -227,6 +240,7 @@ dialog.history #contents { min-height:0; overflow-y:auto; overscroll-behavior:co
       <option value="3">Playthrough 3 · Redstone</option>
     </select>
     <button id="playButton">Click to Play</button>
+    <small id="releaseCredit">© 2026 Weathered Lantern · Free for personal play</small>
     <label id="seedLabel">Run seed<input id="startSeed" placeholder="Random seed" maxlength="6" pattern="[A-Za-z0-9]{6}" title="Use six letters or digits, or leave blank for a random seed" autocomplete="off" spellcheck="false"></label>
     <strong id="pactHeading">RELIC PACTS · OPTIONAL CHALLENGES</strong>
     <div id="pactRow" role="group" aria-labelledby="pactHeading">
@@ -13815,6 +13829,11 @@ function guide() {
         <li><strong>Traps &amp; Loot:</strong> Let your Rogue disarm hazards before you step on them. Some chests bite back, and old bones rarely stay quiet.</li>
       </ul>
       <p><strong>Speedrunners:</strong> Your timer starts when you open the first portcullis. Until then, take your time.</p>
+      <h3>Weathered Lantern · Freeplay</h3>
+      <p>© 2026 Weathered Lantern. All rights reserved.</p>
+      <p>Free for personal play. Please share the official link. Gameplay videos, livestreams, and reviews are welcome, including monetized ones.</p>
+      <p>We do not authorize resale, repackaging, rehosting, or redistribution of the game without prior written permission. No Steam release is currently authorized.</p>
+      <p>Official game page · somnolescent-dragon.com/games/</p>
     </div>`);
 }
 async function fullScreen() {
