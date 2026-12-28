@@ -124,6 +124,12 @@
     .game-tag { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); border: 0.5px solid var(--border); border-radius: 20px; padding: 0.1rem 0.55rem; }
     .play-btn { display: inline-block; margin: 0.2rem auto 0.8rem; font-family: var(--font-display); font-size: 0.85rem; color: #1C1714; background: var(--accent); border-radius: 30px; padding: 0.4rem 1.2rem; transition: background 0.2s; }
     .game-card:hover .play-btn { background: #E0A04D; }
+    .game-rights { max-width: 1200px; margin: 2rem auto 0; padding: 1.5rem 2rem 2rem; border-top: 0.5px solid var(--border); }
+    .game-rights h2 { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.6rem; }
+    .game-rights p { font-size: 0.72rem; color: var(--text-dim); line-height: 1.75; max-width: 720px; margin-bottom: 0.5rem; }
+    .game-rights a { color: var(--accent); border-bottom: 0.5px solid var(--border); }
+    .game-rights a:hover { border-bottom-color: var(--accent); }
+    @media (max-width: 640px) { .game-rights { padding-left: 1.25rem; padding-right: 1.25rem; } }
     .play-note { font-size: 0.7rem; color: var(--text-dim); text-align: center; max-width: 560px; margin: 1.75rem 0 0; line-height: 1.7; }
   </style>
 </head>
@@ -183,6 +189,13 @@
         </div>
       </div>
       <p class="play-note">Best enjoyed on a desktop or laptop with sound enabled. Personal records and unlocks are saved in your browser. Complete your expedition before closing the game.</p>
+    </section>
+    <section class="game-rights" aria-label="Game rights and terms of play">
+      <h2>Rights &amp; Terms of Play</h2>
+      <p><strong>&copy; 2026 Weathered Lantern. All rights reserved.</strong></p>
+      <p>Free for personal play. Please share the official link. Gameplay videos, livestreams, and reviews are welcome, including monetized ones.</p>
+      <p>We do not authorize resale, repackaging, rehosting, or redistribution of the game without prior written permission. No Steam release is currently authorized.</p>
+      <p>Play and share the official game at <a href="https://somnolescent-dragon.com/games/">somnolescent-dragon.com/games/</a>.</p>
     </section>
   </main>
   <footer>
