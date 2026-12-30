@@ -6,7 +6,7 @@
 <title>Descent into the Spider Realm</title>
 <meta name="author" content="Weathered Lantern">
 <meta name="copyright" content="© 2026 Weathered Lantern. All rights reserved.">
-<meta name="wl-release" content="WL-SR-V1-c87b24dea1cf">
+<meta name="wl-release" content="WL-SR-V1.1-controller-RC1">
 <!--
   Descent into the Spider Realm · Weathered Lantern
   © 2026 Weathered Lantern. All rights reserved.
@@ -221,6 +221,52 @@ dialog.history #contents { min-height:0; overflow-y:auto; overscroll-behavior:co
   font:bold 1.65cqw Georgia,serif}
 #queenContinue::after{content:'';display:inline-block;border:.33em solid transparent;border-left-color:currentColor;margin-left:.65em}
 #queenContinue:hover,#queenContinue:focus-visible{background:#482c1d;color:#fff1c6;outline:2px solid #ffd485}
+/* Controller navigation uses the same buttons as pointer and keyboard play. */
+body.padMode #controls button.heroPortrait[aria-pressed="true"]:enabled {
+  outline:2px solid #ffdf8e; outline-offset:-3px;
+  box-shadow:inset 0 0 10px 1px #ffb944a8,0 0 6px #e79c2799;
+}
+body.padMode #controls button:hover:not(.padFocus) {background:transparent}
+body.padMode :focus-visible:not(.padFocus) {outline:none!important}
+body.padMode .padFocus {
+  outline:3px solid #ffe692!important; outline-offset:-3px!important;
+  box-shadow:0 0 0 2px #311d08,0 0 13px #f3bb406e,inset 0 0 14px #ffc34f69!important;
+}
+body.padMode dialog button.padFocus {background:linear-gradient(#795328,#3e2919);color:#fff2cc}
+body.padMode #controls button.padFocus {background:#ffd66314}
+body.padMode #panel button:disabled {opacity:.52}
+body.padMode #startScreen .padFocus {filter:brightness(1.2)}
+#panel.padMenu {width:min(520px,94vw);text-align:center;background:radial-gradient(ellipse at top,#30303b,#111119 78%);border-color:#cca262}
+#panel.padMenu h2 {margin-bottom:5px}
+#panel.padMenu footer {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+#panel.padMenu footer button {padding:9px 4px;line-height:1.2}
+#panel.padMenu footer button:last-child:nth-child(odd) {grid-column:span 2}
+.padLegend {font-size:.9em;color:#e0d2b3;border-bottom:1px solid #a37c437a;padding:0 0 10px}
+.padLegend b {color:#fff0b9}
+#padSeed {text-align:center;width:min(490px,94vw)}
+#padSeed p {margin:6px 0 16px}
+#padSeed div {display:flex;justify-content:center;gap:5px}
+#padSeed div button {font:bold 1.4em Georgia,serif;padding:12px 0;width:14%}
+#padSeed footer button {padding:7px 12px}
+@media(max-height:520px),(max-width:500px){
+ #panel.padMenu,#padSeed {padding:10px;font-size:15px}
+ #panel.padMenu footer {gap:5px;margin-top:8px}
+ #panel.padMenu footer button {padding-block:6px}
+}
+body.hasGamepadAPI:not(.padMode) #startScreen:not(.unlocked) #releaseCredit::before {
+ content:'Press a controller button to connect';display:block;margin-bottom:1.05cqw;
+ color:#e2d6b7;font-size:1.3cqw;letter-spacing:.03cqw;
+}
+body.padMode #queenContinue::before {content:'A · '}
+body.padMode #panel:where(:not(.padMenu):not(.notice)) #panelTitle::after {
+ content:'A  Select     ·     B  Back';display:block;color:#dac89e;font:normal 14px Georgia,serif;
+ letter-spacing:.03em;margin-top:5px;white-space:pre;
+}
+body.padMode #panel.boon #panelTitle::after {content:'A  Choose a boon'}
+body.padMode #panel.history #panelTitle::after {content:'RS  Scroll     ·     B  Back'}
+@media(max-height:540px){body.padMode #panel:not(.padMenu):not(.notice) #panelTitle::after {display:none}}
+body.rootmoor #panel.padMenu,body.rootmoor #padSeed {background:radial-gradient(ellipse at top,#263f35,#0b1816 78%)}
+body.rootmoor #panel.padMenu button:not(.padFocus) {background:linear-gradient(#34453b,#18231f)}
 </style>
 </head>
 <body>
@@ -258,6 +304,7 @@ dialog.history #contents { min-height:0; overflow-y:auto; overscroll-behavior:co
 </dialog>
 <script>
 'use strict';
+let padMode=false;
 
 const DEV_PASSTHROUGH_BACKDOOR = false; // Enable only in development builds.
 // Read once at boot. A preview stays isolated through retries, resets and promotions.
@@ -7004,8 +7051,8 @@ function bonesAhead(p) {
   if(pile && !pile.searched && !party.enemies.has(p.id)) return pile;
 }
 function askYesNo(title,question,action,command) {
-  showPanel(title,'<p>'+question+'</p>',[
-    ['Y · '+action,()=>perform(command)],['N · Leave']
+  showPanel(title,'<p>'+(padMode?question.replace(' (Y / N)',''):question)+'</p>',[
+    [padMode?action:'Y · '+action,()=>perform(command)],[padMode?'Leave':'N · Leave']
   ],'yesNo');
   footer.children[1].focus();
 }
@@ -12506,7 +12553,7 @@ function paintStatus(ctx) {
   party.log.slice(-2).forEach((line,i)=>{
     const pad=line.relic?29:0;
     if(line.relic) ctx.drawImage(relicBadge(line.relic,24),136,88+26*i);
-    label(ctx,line.message,139+pad,100+26*i,20,line.color,'left',false,621-pad);
+    label(ctx,controllerText(line.message),139+pad,100+26*i,20,line.color,'left',false,621-pad);
   });
   ctx.fillStyle='#785835';
   ctx.fillRect(772,89,1,47);
@@ -12534,7 +12581,15 @@ function paintStatus(ctx) {
     if(i>=3) label(ctx,'×'+[activeFloor().restsLeft,party.potions,party.runestones][i-3],x+64,y+27,17,i===5?'#9be3ff':gold,'center',true,35);
     if(skill?.cost) label(ctx,skill.cost+' SP',x+65,y+23,14,'#b9dfff','center',true,38);
     const [u,v]=directionRect(i);
-    label(ctx,'QWEASD'[i],u+16,v+17,13,'#d9d1c0','center',true);
+    if(padMode && i<3) {
+      const color=['#95d9ff','#ffe08d','#ffa499'][i];
+      ctx.save();
+      ctx.fillStyle='#0a0c13'; ctx.strokeStyle=color; ctx.lineWidth=1.5;
+      ctx.beginPath(); ctx.arc(x+14,y+14,11,0,Math.PI*2); ctx.fill(); ctx.stroke();
+      label(ctx,'XYB'[i],x+14,y+15,16,color,'center',true);
+      ctx.restore();
+    }
+    label(ctx,padMode?['←','↑','→','LB','↓','RB'][i]:'QWEASD'[i],u+16,v+17,padMode?15:13,padMode?'#ffde8e':'#d9d1c0','center',true);
   }
   for(let i=0;i<4;i++) {
     const [x,y]=memberRect(i);
@@ -12831,7 +12886,7 @@ function summary(ctx) {
     ctx.fillRect(x+35,445,310,36);
     ctx.strokeRect(x+35,445,310,36);
     label(ctx,'Start Fresh',center,463,18,'#eedec2','center',true);
-  } else if(final) label(ctx,cyclesUnlocked?'Press Enter to choose':'Press Enter to start fresh',center,473,16,gold);
+  } else if(final) label(ctx,controllerText(cyclesUnlocked?'Press Enter to choose':'Press Enter to start fresh'),center,473,16,gold);
   else if(victory()) label(ctx,trainingNote(),center,473,16,'#eedec2','center',false,342);
 }
 function trainingNote() {
@@ -12899,7 +12954,7 @@ function viewOverlay(ctx) {
   }
   if(hint) {
     const {x,y,keyWidth,width,key,text}=hint;
-    label(ctx,key,x+16+keyWidth/2,y+25,18,'#fff0c5','center',true,keyWidth-5);
+    label(ctx,padMode?'A':key,x+16+keyWidth/2,y+25,18,'#fff0c5','center',true,keyWidth-5);
     label(ctx,text,x+(width+keyWidth)/2+3,y+25,21,text.endsWith('Mimic!')?'#ff9472':'#ffdc93','center',true,width-keyWidth-36);
     const gag=deadEndAhead();
     if(bromdirAhead())
@@ -12923,7 +12978,7 @@ function viewOverlay(ctx) {
     ctx.fillRect(26,22,180,58);
     ctx.strokeStyle='#e69239';
     ctx.strokeRect(26.5,22.5,179,57);
-    label(ctx,'[B] Stop, Drop & Roll',116,40,17,'#ffd88c','center',true,165);
+    label(ctx,padMode?'[RS] Stop, Drop & Roll':'[B] Stop, Drop & Roll',116,40,17,'#ffd88c','center',true,165);
     label(ctx,heroNames[rollingHero()]+' · 1 turn',116,63,15,'#ffeac1','center',true,165);
   }
   const boss=engagedMatriarch(),spray=queenSpray(boss);
@@ -12974,7 +13029,7 @@ const titleCanvas=document.getElementById('titleCanvas');
 const titleContext=titleCanvas.getContext('2d');
 titleContext.imageSmoothingEnabled=false;
 let starting=true;
-function titleDecoration() {
+function titleDecoration(gamepad=false) {
   const layer=newCanvas(1280,832);
   const ink=layer.getContext('2d');
   const art=new Art(1280,832);
@@ -13030,18 +13085,19 @@ function titleDecoration() {
   gild('SPIDER REALM',256,107,2);
   label(ink,'Three Floors. One Relic. Escape Alive.',640,305,29,'#fff0ce','center',true,650);
   label(ink,'Claim the Spider Realm relic on Floor 3 and open the golden gate.',640,435,22,'#ffe3a4','center',true,678);
-  label(ink,'W / S or ↑ / ↓  Move     •     A / D  Strafe     •     Q / E or ← / →  Turn',640,481,21,'#f1e5cd','center',false,684);
-  label(ink,'R  Interact     •     Shift + R  Close gate     •     Space  First skill     •     I  Pack',640,513,21,'#f1e5cd','center',false,684);
+  label(ink,gamepad?'D-pad / LS  Move & turn    •    LB / RB  Strafe    •    LT / RT  Heroes':'W / S or ↑ / ↓  Move     •     A / D  Strafe     •     Q / E or ← / →  Turn',640,481,21,'#f1e5cd','center',false,684);
+  label(ink,gamepad?'A  Use    •    X Y B  Skills    •    RS  Actions    •    View  Map    •    Menu  Pack':'R  Interact     •     Shift + R  Close gate     •     Space  First skill     •     I  Pack',640,513,21,'#f1e5cd','center',false,684);
   return layer;
 }
 const titleLayer=titleDecoration();
+let controllerTitle;
 function paintEntrance(time) {
   const drift=Math.sin(time/2700);
   web(frame,4,7,133+drift*6,91-drift*5,24,.41,0,Math.PI/2);
   web(frame,VW-5,6,108-drift*5,107+drift*4,98,.35,Math.PI/2,Math.PI);
   frame.paint(buffer.getContext('2d'));
   titleContext.drawImage(buffer,-96,0,1472,832);
-  titleContext.drawImage(titleLayer,0,0);
+  titleContext.drawImage(padMode?(controllerTitle ||= titleDecoration(true)):titleLayer,0,0);
 }
 const pactInputs=Object.fromEntries(Object.keys(pactNames).map(id=>[id,document.getElementById(id)]));
 function showStart(prior,initialCycle=1) {
@@ -13062,7 +13118,7 @@ function showStart(prior,initialCycle=1) {
   document.getElementById('bloodGiftText').textContent=prior?.bloodGranted?
     'Starting relic already collected':'Start with 1 random Inn relic';
   playButton.disabled=false;
-  playButton.textContent=prior?'Begin Playthrough '+prior.cycle:'Click to Play';
+  playButton.textContent=prior?'Begin Playthrough '+prior.cycle:padMode?'Play':'Click to Play';
   for(const [id,input] of Object.entries(pactInputs)) {
     input.disabled=!pactsUnlocked;
     input.checked=pactsUnlocked && prior?.pacts?.[id]===true;
@@ -13525,6 +13581,7 @@ function pulseHealth(time) {
 function tick(time) {
   // Keep the next frame scheduled even if a transient effect fails to draw.
   requestAnimationFrame(tick);
+  lanternPad.poll(time);
   pulseHealth(time);
   pulseMantle(time);
   if(restBeat && time-restBeat.start>=restBeat.duration) resolveRest(time);
@@ -13686,7 +13743,7 @@ function refresh(event) {
   for(const effect of Object.values(party.feedback)) effect.start??=animationStart;
   renderView(animationStart);
   drawCombatInk(animationStart);
-  announce.textContent=party.log.slice(-2).map(l=>l.message).join(' ')+
+  announce.textContent=party.log.slice(-2).map(l=>controllerText(l.message)).join(' ')+
     ' Facing '+compass[party.dir]+', X '+(party.x+1)+', Y '+(party.y+1)+'.';
   if(event?.hurt!==undefined) {
     memberButtons[event.hurt].animate?.([{background:'#ff322b73'},{background:'transparent'}],350);
@@ -13731,6 +13788,7 @@ function showPanel(title,html,choices=[['Return']],choiceClass) {
   else contents.replaceChildren(html);
   contents.scrollTop=0;
   footer.replaceChildren();
+  panel.classList.remove('padMenu');
   panel.classList.remove('yesNo');
   panel.classList.remove('niche');
   panel.classList.remove('camp');
@@ -13793,7 +13851,7 @@ function historyPanel() {
     const p=document.createElement('p');
     p.className='entry';
     p.style.color=line.color;
-    p.textContent=line.message;
+    p.textContent=controllerText(line.message);
     if(line.relic) p.prepend(relicBadge(line.relic,24));
     contents.append(p);
   }
@@ -13813,7 +13871,17 @@ function guide() {
   showPanel('Descent into the Spider Realm',`
     <div class="guide">
       <p>Claim the relic on Floor 3 and escape through the golden gate. Clear three rounds to become Champions. Carry your Lantern Inn relics through all three playthroughs for the ultimate win.</p>
-      <h3>Controls</h3>
+      <h3>Controller</h3>
+<p>Press a button on a standard gamepad to show its controls. Start with the game in focus. If sound is silent, click the game once.</p>
+<ul>
+<li><kbd>D-pad / left stick</kbd> Up and down step forward and back. Left and right turn. Release between steps.</li>
+<li><kbd>LB / RB</kbd> Sidestep. <kbd>LT / RT</kbd> Select the previous or next hero.</li>
+<li><kbd>A</kbd> Use the prompt or confirm a choice. <kbd>X / Y / B</kbd> Use the three skills from left to right. In menus, <kbd>B</kbd> goes back.</li>
+<li>Click the <kbd>right stick</kbd> for quick actions. <kbd>View</kbd> opens the map. <kbd>Menu</kbd> opens your pack and options.</li>
+<li>In menus, use the D-pad to choose, tilt the right stick to scroll or press <kbd>LB / RB</kbd> to page. On the title screen, use left and right to change the selected playthrough.</li>
+<li>On a PlayStation layout, use ✕ to confirm, ○ to go back and □ / △ / ○ for skills. L1 / R1 strafe and L2 / R2 switch heroes.</li>
+</ul>
+<h3>Keyboard &amp; mouse</h3>
       <ul>
         <li><strong>Move:</strong> <kbd>W / S</kbd> or <kbd>↑ / ↓</kbd> forward/back · <kbd>A / D</kbd> sidestep · <kbd>Q / E</kbd> or <kbd>← / →</kbd> turn</li>
         <li><strong>Interact:</strong> <kbd>R</kbd> or tap the prompt · <kbd>Shift+R</kbd> closes gates and doors</li>
@@ -14006,6 +14074,7 @@ const padCommands=['left','north','right','west','south','east'];
 const padButtons=padNames.map((name,i)=>control(name,directionRect(i),padCommands[i]));
 const memberButtons=roles.map((role,i)=>control(role,memberRect(i),'select',i));
 const healthBorders=memberButtons.map(button=>{
+  button.classList.add('heroPortrait');
   const border=document.createElement('span');
   border.className='lowHealth';
   border.hidden=true;
@@ -14363,6 +14432,345 @@ function drawAudience(now) {
     c.restore();
   }
 }
+
+// Standard Gamepad API. Only the front end speaks button numbers. Turns, saves,
+// costs and effects still go through the same controls used by pointer play.
+function controllerText(text) {
+  return padMode && typeof text==='string'?text.replace(/([Pp]ress) (?:R|Enter)\b/g,'$1 A')
+    .replace('Press P to change shape','Click RS to change shape')
+    .replace('click another ready hero','use LT / RT to switch heroes'):text;
+}
+const lanternPad=(()=>{
+  if(typeof navigator==='undefined' || typeof navigator.getGamepads!=='function') return {poll(){}};
+  document.body.classList.add('hasGamepadAPI');
+  const rootmoor=false;
+  const sockets=new Map(), resume=document.getElementById('resumeButton');
+  let suspended=document.hidden || !document.hasFocus(), owner=null, selection=null, marked=null, scope='', editor=null;
+  let lastTime=0, unavailable=false, scrollPixels=0;
+  function mark(el,scroll=false) {
+    const node=el?.type==='checkbox'?el.closest('label'):el;
+    if(marked!==node) {
+      marked?.classList.remove('padFocus');
+      marked=node;
+      marked?.classList.add('padFocus');
+    }
+    selection=el;
+    if(scroll && node && panel.open && !editor) node.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+  function setMode(on) {
+    if(padMode===on) return;
+    padMode=on;
+    document.body.classList.toggle('padMode',on);
+    if(!on) {
+      mark(null); scope=''; owner=null;
+      if(editor) editor.dialog.close();
+    }
+    if(starting && !playButton.disabled) {
+      if(playButton.textContent===(on?'Click to Play':'Play'))playButton.textContent=on?'Play':'Click to Play';
+      paintEntrance(performance.now());
+    }
+    if(!starting && !audience) {
+      paintStatus(ctx);
+      viewOverlay(overlay.getContext('2d'));
+      renderView(performance.now());
+    }
+  }
+  function manual(e) {
+    if(!padMode || !e.isTrusted) return;
+    if(e.type==='pointermove' && !e.movementX && !e.movementY) return;
+    if(editor && (e.type==='pointermove' || editor.dialog.contains(e.target) && e.type!=='keydown')) return;
+    setMode(false);
+  }
+  for(const name of ['keydown','pointerdown','pointermove','wheel'])window.addEventListener(name,manual,true);
+  function suspend(value) {
+    suspended=value || document.hidden || !document.hasFocus();
+    sockets.clear();
+    if(suspended)setMode(false);
+  }
+  window.addEventListener('blur',()=>suspend(true));
+  window.addEventListener('focus',()=>suspend(false));
+  document.addEventListener('visibilitychange',()=>suspend(document.hidden));
+  window.addEventListener('gamepaddisconnected',event=>{
+    sockets.delete(event.gamepad.index);
+    if(owner===event.gamepad.index)setMode(false);
+  });
+  function visible(el) {
+    return el && el.isConnected && !el.disabled && !el.hidden && !el.closest('[hidden],[inert]') && el.getClientRects().length;
+  }
+  function screen() {
+    return editor?'edit':panel.open?'dialog':audience?'speech':starting?'title':ended()?'results':'play';
+  }
+  function choices() {
+    switch(scope) {
+      case 'dialog':return [...panel.querySelectorAll('button,input,select')].filter(visible);
+      case 'title':return [resume,playButton,cyclePicker,seedField,...Object.values(pactInputs)].filter(visible);
+      case 'results':return [againButton,freshButton,...offerButtons,...ownedButtons].filter(visible);
+      case 'speech':return [veilButton].filter(visible);
+      default:return [];
+    }
+  }
+  // The underlying game may replace a dialog, unlock a choice, or advance a
+  // cutscene independently of input. Never keep focus on a detached button.
+  function sync() {
+    const now=screen();
+    if(now!==scope) {mark(null);scope=now}
+    if(now==='edit'||now==='play')return;
+    if(now==='title' && playButton.disabled) {mark(null);return}
+    if(selection?.isConnected && !selection.hidden && !selection.disabled) return;
+    if(now==='speech' && veilButton.hidden) {mark(null);return}
+    const list=choices();
+    // Retain the game's deliberate safe choices (Leave, Cancel, etc.).
+    const focused=now==='dialog' && list.includes(document.activeElement)?document.activeElement:null;
+    mark(focused||list[0]||null);
+  }
+  function back() {
+    // Native Escape behavior preserves mandatory boons and niche departure callbacks.
+    if(panel.dispatchEvent(new Event('cancel',{cancelable:true})))panel.close();
+  }
+  function scrollBox() {
+    return contents.scrollHeight>contents.clientHeight+1 &&
+      /auto|scroll/.test(getComputedStyle(contents).overflowY)?contents:panel;
+  }
+  function page(amount) {
+    const box=scrollBox();
+    box.scrollTop+=amount*Math.max(56,box.clientHeight*.73);
+  }
+  function cycle(direction) {
+    const n=cyclePicker.options.length;
+    cyclePicker.selectedIndex=(cyclePicker.selectedIndex+direction+n)%n;
+    cyclePicker.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  function moveFocus(key) {
+    const list=choices(),i=list.indexOf(selection),sign=key==='up'||key==='left'?-1:1;
+    if(!list.length)return;
+    if(selection===cyclePicker && (key==='left'||key==='right'))return cycle(sign);
+    if(list.length===1 && panel.open)return page(sign);
+    let j=(i+sign+list.length)%list.length;
+    // Horizontal always traverses every enabled control in reading order.
+    // Vertical follows rows, including wrapping footers and uneven columns.
+    if((key==='up'||key==='down') && i>=0 && scope!=='title') {
+      const rect=list[i].getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2;
+      let best=Infinity;
+      list.forEach((el,k)=>{
+        if(i===k)return;
+        const r=el.getBoundingClientRect(),dy=(r.top+r.height/2-y)*sign;
+        if(dy<Math.min(rect.height,r.height)*.52)return;
+        const cost=dy+Math.abs(r.left+r.width/2-x)*.34;
+        if(cost<best){j=k;best=cost}
+      });
+    }
+    mark(list[j],true);
+  }
+  function editSeed(field) {
+    const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    const blank=field===seedField;
+    const dialog=document.createElement('dialog');
+    dialog.id='padSeed';dialog.setAttribute('aria-labelledby','padSeedTitle');
+    dialog.innerHTML='<h2 id="padSeedTitle">Run seed</h2><p>← → Choose place &nbsp; · &nbsp; ↑ ↓ Change letter</p><div></div><footer></footer>';
+    const digits=(field.value.toUpperCase().replace(/[^A-Z0-9]/g,'')+'AAAAAA').slice(0,6).split('');
+    let at=0;
+    const cells=digits.map((d,i)=>{
+      const cell=document.createElement('button');cell.textContent=d;
+      cell.onclick=()=>{at=i;turn(1)};
+      dialog.querySelector('div').append(cell);return cell;
+    });
+    function turn(n){
+      digits[at]=letters[(letters.indexOf(digits[at])+n+letters.length)%letters.length];
+      cells[at].textContent=digits[at];mark(cells[at]);
+    }
+    function finish(value) {
+      if(value!==undefined){field.value=value;field.dispatchEvent(new Event('input',{bubbles:true}))}
+      dialog.close();
+      cleanup();
+    }
+    function cleanup() {
+      if(editor?.dialog!==dialog)return;
+      editor=null;dialog.remove();scope=screen();mark(padMode?field:null);
+    }
+    function button(name,fn){
+      const b=document.createElement('button');b.textContent=name;b.onclick=fn;
+      dialog.querySelector('footer').append(b);
+    }
+    button('A · Apply',()=>finish(digits.join('')));
+    if(blank)button('X · Random',()=>finish(''));
+    button('B · Cancel',()=>finish());
+    editor={dialog,handle(k){
+      if(k==='a')return finish(digits.join(''));
+      if(k==='b')return finish();
+      if(k==='x' && blank)return finish('');
+      if(k==='left'||k==='right'){at=(at+(k==='left'?5:1))%6;mark(cells[at])}
+      if(['up','down','lb','rb'].includes(k))turn(({up:1,down:-1,lb:-6,rb:6})[k]);
+    }};
+    dialog.onclose=cleanup;
+    document.body.append(dialog);dialog.showModal();mark(cells[at]);
+  }
+  function option(name,command,locked=false){
+    return [name,()=>perform(command),null,locked];
+  }
+  function menu(quick) {
+    const rows=[];
+    const hint=actionHint();
+    if(quick) {
+      if(!rootmoor && !rollButton.hidden)rows.push(option('Stop, drop & roll','roll'));
+      if(hint?.key==='Shift+R')rows.push(option(hint.text,'interact',!!party.ambush));
+      rows.push(option('Rest · '+activeFloor().restsLeft,'rest',actionButtons[3].disabled),
+        option('Wait one turn','wait',!!party.ambush),
+        option((rootmoor?'Red jam':'Potion')+' × '+party.potions,'potion',actionButtons[4].disabled),
+        option((rootmoor?'Blue jam':'Runestone')+' × '+party.runestones,'runestone',actionButtons[5].disabled));
+      if(rootmoor)rows.push(option('Honeycake × '+party.vale.cakes,'cake'),
+        option(party.vale.shape?'Change back':'Polymorph × '+party.vale.brews.length,'polymorph'),
+        option('Field book','journal'));
+      rows.push(option('Expedition log','log'),option('Party pack','pack'));
+    } else {
+      if(!ended())rows.push(option('Party pack','pack'),['Quick actions',()=>menu(true)]);
+      rows.push(option('Automap','map'), option('Expedition log','log'));
+      if(rootmoor)rows.push(option('Field book','journal'),option('Journey & saves','menu'));
+      rows.push(option('How to play','help'),option(sound.enabled?'Mute sound':'Enable sound','sound'),
+        option('Replay seed','replay'),option('New campaign','reset'));
+      if(!ended() && party.relics.length)rows.push(['Owned relics',()=>{
+        showPanel('Campaign relics','Choose a relic to inspect.',[
+          ...party.relics.map((id,i)=>[roadItem(id).name,()=>perform('inspect',i)]),['Return']]);
+      }]);
+    }
+    rows.push(['Return']);
+    showPanel(quick?'Quick actions':'Pack & options',
+      '<div class="padLegend"><b>A</b> Select &nbsp; · &nbsp; <b>B</b> Back &nbsp; · &nbsp; <b>RS</b> Scroll</div>',
+      rows,'padMenu');
+  }
+  function accept() {
+    if(!visible(selection))return;
+    if(selection===cyclePicker)return cycle(1);
+    if(selection.tagName==='INPUT' && selection.type!=='checkbox')return editSeed(selection);
+    if(selection===playButton && !seedField.validity.valid)return editSeed(seedField);
+    if(scope==='results' && offerButtons.includes(selection)) {
+      const index=offerButtons.indexOf(selection),item=party.offers[index];
+      showPanel('Buy '+item.name+'?',item.tag+'<p>Cost · '+item.cost+(rootmoor?' shiny acorns':' gold')+'</p>',
+        [['Cancel'],['Buy relic',()=>perform('buy',index)]]);
+      return;
+    }
+    selection.click();
+  }
+  function selectHero(step) {
+    const n=memberButtons.length;
+    for(let i=1;i<n;i++){
+      const next=(party.active+step*i+n)%n;
+      if(unbound(next))return perform('select',next);
+    }
+  }
+  const directions={up:'north',down:'south',left:'left',right:'right'};
+  function flash(button) {
+    if(!button || button.disabled || button.hidden)return;
+    button.classList.add('active');
+    setTimeout(()=>button.classList.remove('active'),115);
+  }
+  function issue(k) {
+    sync();
+    if(editor)return editor.handle(k);
+    if(scope==='dialog') {
+      if(k==='b'||k==='menu'||k==='rs'||k==='view')return back();
+      if(k==='lb'||k==='rb')return page(k==='lb'?-1:1);
+    } else if(scope==='speech') {
+      if(k==='a')advanceSpeech();
+      return;
+    } else if(scope==='title'){
+      if(playButton.disabled||startScreen.inert)return;
+      if(k==='menu')return guide();
+      if(k==='b')return mark(choices()[0]);
+    } else {
+      if(restBeat||animation?.practice)return;
+      if(needsBoon())return chooseBoon();
+      if(k==='menu')return menu(false);
+      if(k==='view')return perform('map');
+      if(scope==='play'){
+        if(k==='rs')return menu(true);
+        if(k==='lt'||k==='rt')return selectHero(k==='lt'?-1:1);
+        const cmd=k==='lb'?'west':k==='rb'?'east':directions[k];
+        if(cmd){
+          flash(padButtons[padCommands.indexOf(cmd)]);
+          return perform(cmd);
+        }
+        if(k==='a'){
+          if(!contextButton.hidden){flash(contextButton);return contextButton.click()}
+          return perform('interact');
+        }
+        const skill=['x','y','b'].indexOf(k);
+        if(skill>=0){flash(actionButtons[skill]);return perform('skill',skill)}
+        return;
+      }
+      if(k==='b')return mark(againButton);
+    }
+    if(k==='a')return accept();
+    if(directions[k])moveFocus(k);
+  }
+  // Standard positions. A diagonal is one direction until the stick recentres.
+  // A held button cannot carry an action into a menu, a cutscene or the next run.
+  const names=['a','b','x','y','lb','rb','lt','rt','view','menu',null,'rs','up','down','left','right'];
+  function sample(p,time,dt) {
+    let state=sockets.get(p.index);
+    const fresh=!state || state.id!==p.id;
+    if(fresh) {
+      state={id:p.id,buttons:0,axis:false,armed:false,scroll:false};
+      sockets.set(p.index,state);
+    }
+    let bits=0;
+    for(let i=0;i<16;i++){
+      if(!names[i])continue;
+      const b=p.buttons[i],value=typeof b==='number'?b:b?.value||0;
+      if(b?.pressed || value>=((state.buttons & (1<<i)) ? .3 : .6))bits|=1<<i;
+    }
+    const x=p.axes[0]||0,y=p.axes[1]||0,z=p.axes[3]||0;
+    const magnitude=Math.max(Math.abs(x),Math.abs(y));
+    const axis=magnitude>=(state.axis ? .32 : .60);
+    const scroll=Math.abs(z)>=(state.scroll ? .27 : .48);
+    const edges=bits & ~state.buttons;
+    let k=null;
+    if(edges & 4095) k=names[31-Math.clz32(edges & 4095)];
+    else if(!(state.buttons&61440) && !state.axis) {
+      if(edges&61440)k=names[31-Math.clz32(edges&61440)];
+      else if(axis)k=Math.abs(y)>=Math.abs(x)?(y<0?'up':'down'):(x<0?'left':'right');
+    }
+    const moving=scroll && !state.scroll && panel.open;
+    state.buttons=bits;state.axis=axis;state.scroll=scroll;
+    if(!state.armed) {
+      // Some browsers first expose a device with the discovery button down.
+      // Reveal the layout, then require neutral before any game action.
+      if(fresh && (k||moving) && owner===null){owner=p.index;setMode(true)}
+      state.armed=!bits && !axis && !scroll;
+      return;
+    }
+    if((k||moving) && lastTime!==time) {
+      owner=p.index;setMode(true);
+      if(k){lastTime=time;issue(k)}
+    }
+    if(scroll && panel.open && !editor && padMode && owner===p.index) {
+      scrollPixels+=z*dt*.61;
+      const dy=Math.trunc(scrollPixels);
+      if(dy) {
+        scrollBox().scrollTop+=dy;scrollPixels-=dy;
+      }
+    }
+  }
+  let previous=0;
+  function poll(time) {
+    if(suspended||unavailable)return;
+    let pads;
+    try{pads=navigator.getGamepads()}catch{unavailable=true;document.body.classList.remove("hasGamepadAPI");setMode(false);return}
+    if(!pads)return;
+    const dt=Math.min(50,Math.max(0,time-previous));previous=time;
+    for(let i=0;i<pads.length;i++){
+      const p=pads[i];
+      if(p && p.connected!==false && p.mapping==='standard')sample(p,time,dt);
+    }
+    for(const id of sockets.keys()){
+      if(!pads[id] || pads[id].connected===false || pads[id].mapping!=='standard'){
+        sockets.delete(id);
+        if(owner===id)setMode(false);
+      }
+    }
+    if(padMode)sync();
+  }
+  return {poll};
+})();
 
 if(devPreview) {
   starting=false;
