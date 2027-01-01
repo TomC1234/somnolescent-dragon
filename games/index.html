@@ -54,23 +54,25 @@
 
     /* ---------- hero ---------- */
     .hero { position: relative; overflow: hidden; border-bottom: 0.5px solid var(--border); background: var(--bg-deep); min-height: 560px; }
-    .hero-art { position: absolute; inset: 0; background-size: cover; background-position: 70% center; opacity: 0; transition: opacity 0.8s; }
-    .hero.has-art .hero-art { opacity: 1; }
-    .hero::before { content: ""; position: absolute; inset: 0; z-index: 1;
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
       background:
-        linear-gradient(90deg, rgba(8,6,5,0.97) 0%, rgba(8,6,5,0.82) 34%, rgba(8,6,5,0.15) 72%, rgba(8,6,5,0.05) 100%),
-        linear-gradient(0deg, var(--bg) 0%, rgba(12,9,8,0) 38%); }
+        radial-gradient(circle at 80% 50%, rgba(111,180,255,0.13), transparent 46%),
+        radial-gradient(circle at 15% 90%, rgba(255,122,26,0.10), transparent 42%); }
     #embers { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
 
-    /* doorway fallback (shows until the real hero art exists) */
-    .doorway { position: absolute; z-index: 1; right: 9%; top: 50%; transform: translateY(-50%); width: min(300px, 34vw); opacity: 0.95; transition: opacity 0.6s; }
-    .hero.has-art .doorway { opacity: 0; pointer-events: none; }
-    .doorway .spill { animation: screenflicker 4.5s infinite; }
+    /* portrait: framed door-shaped art on the right */
+    .portrait { position: relative; width: min(380px, 32vw); justify-self: end; }
+    .portrait-frame { position: relative; aspect-ratio: 2 / 3; border: 7px solid #3A261B; border-radius: 6px; overflow: hidden; background: #0A0706; box-shadow: 0 0 70px rgba(111,180,255,0.22), 0 0 0 1px #000, 0 22px 60px rgba(0,0,0,0.65); }
+    .portrait-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 0.8s; }
+    .hero.has-art .portrait-frame img { opacity: 1; }
+    .doorway-fb { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 0.6s; }
+    .hero.has-art .doorway-fb { opacity: 0; pointer-events: none; }
+    .doorway-fb .spill { animation: screenflicker 4.5s infinite; }
     @keyframes screenflicker { 0%,100% { opacity: 0.85; } 45% { opacity: 1; } 50% { opacity: 0.7; } 55% { opacity: 1; } 80% { opacity: 0.9; } }
-    .doorway .brow { animation: brow 6s ease-in-out infinite; transform-origin: center; }
+    .doorway-fb .brow { animation: brow 6s ease-in-out infinite; }
     @keyframes brow { 0%,88%,100% { transform: translateY(0); } 92% { transform: translateY(-3px); } 96% { transform: translateY(0); } }
 
-    .hero-inner { position: relative; z-index: 3; max-width: 1200px; margin: 0 auto; padding: 5rem 2rem 4.5rem; }
+    .hero-inner { position: relative; z-index: 3; max-width: 1200px; margin: 0 auto; padding: 4.5rem 2rem 4.5rem; display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
     .eyebrow { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.22em; color: var(--flame); margin-bottom: 1.1rem; }
     .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--spark); box-shadow: 0 0 10px var(--spark); animation: pulse 2s infinite; }
     @keyframes pulse { 50% { opacity: 0.35; } }
@@ -139,13 +141,13 @@
       .topbar-inner, .hero-inner, .wrap, .footer-inner { padding-left: 1.25rem; padding-right: 1.25rem; }
       .hero { min-height: 0; }
       .hero-inner { padding-top: 3.2rem; padding-bottom: 3rem; }
-      .hero::before { background: linear-gradient(0deg, rgba(8,6,5,0.97) 0%, rgba(8,6,5,0.78) 60%, rgba(8,6,5,0.55) 100%); }
-      .doorway { display: none; }
+      .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .portrait { width: min(270px, 68vw); justify-self: center; }
       .top-links a { padding: 0.35rem 0.45rem; font-size: 0.62rem; }
       .brand span.long { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .cta, .eyebrow::before, .doorway .spill, .doorway .brow, .soon .eye { animation: none; }
+      .cta, .eyebrow::before, .doorway-fb .spill, .doorway-fb .brow, .soon .eye { animation: none; }
       a.card:hover, .cta:hover { transform: none; } a.card:hover .card-art img { transform: none; }
     }
   </style>
@@ -173,10 +175,26 @@
 
   <main>
     <section class="hero" id="hero" aria-label="The Awakened Dragon">
-      <div class="hero-art" id="hero-art"></div>
+      <canvas id="embers" aria-hidden="true"></canvas>
 
-      <!-- Fallback "dragon in the doorway" until real hero art is uploaded -->
-      <svg class="doorway" viewBox="0 0 240 340" fill="none" aria-hidden="true">
+      <div class="hero-inner">
+        <div class="hero-text">
+        <p class="eyebrow">Free browser games</p>
+        <h1>The <span class="hot">Awakened</span> Dragon</h1>
+        <p class="hero-sub">You woke the dragon. He's not angry, <b>just disappointed</b> you're still up.</p>
+        <p class="hero-joke">"Lights out was an hour ago."</p>
+        <div class="cta-row">
+          <a class="cta" id="hero-cta" href="/games/spider-realm/">Fine. One more level
+            <svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1.2v11.6L12.5 7z"/></svg>
+          </a>
+          <div class="hero-meta" id="hero-meta"></div>
+        </div>
+        <p class="hero-note">Best enjoyed on a desktop or laptop with sound enabled.</p>
+        </div>
+        <figure class="portrait" id="portrait">
+          <div class="portrait-frame">
+            <img id="portrait-img" alt="A young green dragon in a cardigan leans in a doorway with a mug of coffee, giving the player a look of fatherly disapproval" width="1000" height="1500" />
+            <svg class="doorway-fb" viewBox="0 0 240 360" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
         <defs>
           <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#6FB4FF" stop-opacity="0.55"/>
@@ -194,21 +212,8 @@
         </g>
         <path d="M78 330l8-44h40l8 44z" fill="#1a2a4a" opacity="0.55"/>
       </svg>
-
-      <canvas id="embers" aria-hidden="true"></canvas>
-
-      <div class="hero-inner">
-        <p class="eyebrow">Free browser games</p>
-        <h1>The <span class="hot">Awakened</span> Dragon</h1>
-        <p class="hero-sub">You woke the dragon. He's not angry, <b>just disappointed</b> you're still up.</p>
-        <p class="hero-joke">"Lights out was an hour ago."</p>
-        <div class="cta-row">
-          <a class="cta" id="hero-cta" href="/games/spider-realm/">Fine. One more level
-            <svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1.2v11.6L12.5 7z"/></svg>
-          </a>
-          <div class="hero-meta" id="hero-meta"></div>
-        </div>
-        <p class="hero-note">Best enjoyed on a desktop or laptop with sound enabled.</p>
+          </div>
+        </figure>
       </div>
     </section>
 
@@ -294,15 +299,19 @@
     document.getElementById('grid').innerHTML = html;
     document.getElementById('count-line').textContent = GAMES.length + (GAMES.length === 1 ? ' game' : ' games') + ' and counting';
 
-    // Hero art: uses /games/art/awakened-hero.webp if it exists, else the doorway fallback stays
+    // Hero portrait: tries the optimized WebP first, then Coffee_Dragon.jpg; the doorway placeholder stays if neither exists
     (function () {
-      var url = '/games/art/awakened-hero.webp';
-      var img = new Image();
-      img.onload = function () {
-        document.getElementById('hero-art').style.backgroundImage = 'url("' + url + '")';
-        document.getElementById('hero').classList.add('has-art');
-      };
-      img.src = url;
+      var urls = ['/games/art/awakened-hero.webp', '/games/Coffee_Dragon.jpg'];
+      (function tryNext(i) {
+        if (i >= urls.length) return;
+        var probe = new Image();
+        probe.onload = function () {
+          document.getElementById('portrait-img').src = urls[i];
+          document.getElementById('hero').classList.add('has-art');
+        };
+        probe.onerror = function () { tryNext(i + 1); };
+        probe.src = urls[i];
+      })(0);
     })();
 
     // Embers
